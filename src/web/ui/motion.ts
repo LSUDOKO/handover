@@ -53,8 +53,9 @@ export function toTop() {
   window.scrollTo(0, 0);
 }
 
+/** The space for the menu comes from scroll-padding-top on the page. */
 export function scrollTo(target: HTMLElement) {
-  if (lenis) lenis.scrollTo(target, { offset: -96 });
+  if (lenis) lenis.scrollTo(target);
   else target.scrollIntoView();
 }
 

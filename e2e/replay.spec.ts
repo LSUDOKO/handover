@@ -67,3 +67,13 @@ test("the month gets narrow under pressure", async ({ page }) => {
   await place.fill("6");
   await expect.poll(width).toBeLessThan(140);
 });
+
+test("the controls stay on the screen after pressing Play", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 810 });
+  await page.goto("/replay");
+  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await page.waitForTimeout(1800);
+  await expect(page.getByRole("button", { name: "Pause", exact: true })).toBeInViewport({
+    ratio: 1,
+  });
+});
