@@ -133,6 +133,17 @@ test("the reader may say who holds the keys", () => {
   expect(messages.filter((m) => m.keeper).map((m) => m.author)).toEqual(["Bob José"]);
 });
 
+test("nobody is taken for the maintainer when several people wrote the most", () => {
+  const mail = (name: string, day: number) =>
+    `From x Mon Jan  ${day} 10:00:00 2024\nFrom: ${name} <${name}@example.org>\nDate: Mon, ${day} Jan 2024 10:00:00 +0000\nSubject: Release\n\nHello from ${name}.\n`;
+  const keepers = (...mails: string[]) =>
+    parseMbox(mails.join("\n"), "short")
+      .messages.filter((m) => m.keeper)
+      .map((m) => m.author);
+  expect(keepers(mail("ann", 1), mail("bob", 2), mail("cat", 3))).toEqual([]);
+  expect(keepers(mail("ann", 1), mail("bob", 2), mail("bob", 3))).toEqual(["bob", "bob"]);
+});
+
 test("sender and subject forms", () => {
   expect(sender('"Lee, Ann" <a@b.org>')).toBe("Lee, Ann");
   expect(sender("ann.lee@example.org")).toBe("ann.lee");

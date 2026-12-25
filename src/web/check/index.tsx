@@ -207,7 +207,7 @@ function Settings({ keepers, token, onKeepers, onToken }: SettingsProps) {
         <p id="keepers-hint" className="hint">
           Names or accounts, with commas between them. Their own messages are never counted as
           pressing. A mailing list or a file does not say who they are, so without a name we take
-          the person who wrote most.
+          the person who wrote most, or nobody when several people did.
         </p>
       </div>
       <details>

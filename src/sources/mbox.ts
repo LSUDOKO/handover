@@ -97,15 +97,16 @@ export const withoutAddresses = (text: string) => text.replace(ADDRESS, "[addres
 
 /**
  * Marks who holds the keys. Mailing lists do not say, so without names the most frequent writer
- * is taken for the maintainer.
+ * is taken for the maintainer. When several people wrote the most, nobody is: a wrong guess would
+ * leave that person's messages out of the reading.
  */
 export function withKeepers(messages: Message[], keepers: string[] = []): Message[] {
   const names = new Set(keepers.map((name) => name.trim().toLowerCase()).filter(Boolean));
   if (names.size === 0) {
     const count = new Map<string, number>();
     for (const m of messages) count.set(m.author, (count.get(m.author) ?? 0) + 1);
-    const top = [...count].sort((a, b) => b[1] - a[1])[0];
-    if (top) names.add(top[0].toLowerCase());
+    const [top, second] = [...count].sort((a, b) => b[1] - a[1]);
+    if (top && top[1] !== second?.[1]) names.add(top[0].toLowerCase());
   }
   return messages.map((m) => ({ ...m, keeper: names.has(m.author.toLowerCase()) }));
 }
