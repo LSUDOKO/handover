@@ -11,7 +11,7 @@ export interface Weights {
 
 export interface Classifier {
   score(body: string): Scores;
-  /** The presses whose score passes the threshold chosen in cross-validation. */
+  /** The presses whose score passes its threshold: chosen in cross-validation, then lowered together by model/calibrate.ts. */
   presses(scores: Scores): Press[];
   /** The word runs that raised one score the most. */
   reasons(body: string, press: Press, limit?: number): { run: string; push: number }[];
