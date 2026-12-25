@@ -1,3 +1,4 @@
+import { cues } from "./keywords";
 import { features, ownWords } from "./text";
 import { PRESSES, type Press, type Scores } from "./types";
 
@@ -10,10 +11,18 @@ export interface Weights {
 
 export interface Classifier {
   score(body: string): Scores;
-  /** The presses whose score passes the threshold set on ordinary projects. */
+  /** The presses whose score passes the threshold chosen in cross-validation. */
   presses(scores: Scores): Press[];
   /** The word runs that raised one score the most. */
   reasons(body: string, press: Press, limit?: number): { run: string; push: number }[];
+}
+
+/** Everything the model looks at in one message. Training uses the same function. */
+export function evidence(body: string): Set<string> {
+  const text = ownWords(body);
+  const found = features(text);
+  for (const cue of cues(text)) found.add(cue);
+  return found;
 }
 
 const sigmoid = (x: number) => 1 / (1 + Math.exp(-x));
@@ -24,7 +33,7 @@ export function classifier(model: Weights): Classifier {
   const vector = (body: string) => {
     const cells: [number, number][] = [];
     let square = 0;
-    for (const run of features(ownWords(body))) {
+    for (const run of evidence(body)) {
       const i = index.get(run);
       if (i === undefined) continue;
       const value = model.idf[i] as number;
@@ -55,7 +64,7 @@ export function classifier(model: Weights): Classifier {
           run: model.vocabulary[i] as string,
           push: (weights[i] as number) * value,
         }))
-        .filter((reason) => reason.push > 0)
+        .filter((reason) => reason.push > 0 && !reason.run.startsWith("<"))
         .sort((a, b) => b.push - a.push)
         .slice(0, limit);
     },
