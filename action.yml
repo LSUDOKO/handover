@@ -1,0 +1,44 @@
+name: Handover
+description: Tells you when several accounts press you to give away control of your project
+inputs:
+  source:
+    description: The project (owner/repo) or mailing-list archive to read
+    required: true
+  keepers:
+    description: Names of the people who hold the keys, separated by commas
+    default: ""
+  token:
+    description: Token for reading public GitHub data
+    default: ${{ github.token }}
+outputs:
+  level:
+    description: quiet, watch or slow
+    value: ${{ steps.read.outputs.level }}
+  report:
+    description: Path of the report, a Markdown file
+    value: ${{ steps.read.outputs.report }}
+runs:
+  using: composite
+  steps:
+    - uses: oven-sh/setup-bun@v2
+    - id: read
+      shell: bash
+      env:
+        SOURCE: ${{ inputs.source }}
+        KEEPERS: ${{ inputs.keepers }}
+        GITHUB_TOKEN: ${{ inputs.token }}
+        CLI: ${{ github.action_path }}/cli/handover.ts
+      run: |
+        report="$RUNNER_TEMP/handover.md"
+        args=("$SOURCE")
+        if [ -n "$KEEPERS" ]; then args+=(--keepers "$KEEPERS"); fi
+        code=0
+        bun "$CLI" "${args[@]}" > "$report" || code=$?
+        case $code in
+          0) level=quiet ;;
+          10) level=watch ;;
+          11) level=slow ;;
+          *) exit "$code" ;;
+        esac
+        echo "level=$level" >> "$GITHUB_OUTPUT"
+        echo "report=$report" >> "$GITHUB_OUTPUT"

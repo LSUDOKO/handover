@@ -1,0 +1,23 @@
+# Put this file in .github/workflows/ of a PRIVATE repository of yours, not in the project it
+# watches. A public warning would put pressure on people who may have done nothing wrong.
+name: handover
+on:
+  schedule:
+    - cron: "0 7 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    steps:
+      - id: handover
+        uses: LSUDOKO/handover@main
+        with:
+          source: your-name/your-project
+      - if: steps.handover.outputs.level != 'quiet'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPORT: ${{ steps.handover.outputs.report }}
+        run: gh issue create --repo "$GITHUB_REPOSITORY" --title "Slow down and check" --body-file "$REPORT"
