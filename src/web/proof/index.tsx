@@ -49,7 +49,7 @@ export default function ProofPage() {
         </h1>
         <p className="lead">
           An alert is only useful when it comes early and stays silent the rest of the time. We
-          measured both on {date(measuredOn)}. The results are mixed, and here is all of it.
+          measured both on {date(measuredOn)}. The results are mixed, and all of them are here.
         </p>
       </header>
 
@@ -124,7 +124,9 @@ export default function ProofPage() {
           <thead>
             <tr>
               <th scope="col">What we counted</th>
-              <th scope="col">Our model</th>
+              <th scope="col" className="ours">
+                Our model
+              </th>
               <th scope="col">Plain keywords</th>
             </tr>
           </thead>
@@ -135,7 +137,7 @@ export default function ProofPage() {
                   {row.name}
                   <span>{row.means}</span>
                 </th>
-                <td>{row.of(model)}</td>
+                <td className="ours">{row.of(model)}</td>
                 <td>{row.of(keywords)}</td>
               </tr>
             ))}
@@ -160,7 +162,7 @@ export default function ProofPage() {
               <th scope="col" rowSpan={2}>
                 Press
               </th>
-              <th scope="colgroup" colSpan={2}>
+              <th scope="colgroup" colSpan={2} className="ours">
                 Our model
               </th>
               <th scope="colgroup" colSpan={2}>
@@ -168,8 +170,12 @@ export default function ProofPage() {
               </th>
             </tr>
             <tr>
-              <th scope="col">Marks that were right</th>
-              <th scope="col">Presses it found</th>
+              <th scope="col" className="ours">
+                Marks that were right
+              </th>
+              <th scope="col" className="ours">
+                Presses it found
+              </th>
               <th scope="col">Marks that were right</th>
               <th scope="col">Presses it found</th>
             </tr>
@@ -180,8 +186,8 @@ export default function ProofPage() {
                 <th scope="row">
                   <PressMark press={press} /> {PRESS[press].name}
                 </th>
-                <td>{percent(model.labels[press].precision)}</td>
-                <td>{percent(model.labels[press].recall)}</td>
+                <td className="ours">{percent(model.labels[press].precision)}</td>
+                <td className="ours">{percent(model.labels[press].recall)}</td>
                 <td>{percent(keywords.labels[press].precision)}</td>
                 <td>{percent(keywords.labels[press].recall)}</td>
               </tr>

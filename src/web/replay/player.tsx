@@ -185,7 +185,7 @@ function Scene({ frame, frames }: { frame: Frame; frames: Frame[] }) {
     ) : (
       <p className="scene-plain" key={message.id}>
         <strong>{message.author}</strong> wrote on {longDate(message.at)}
-        {message.title && `, about "${message.title.slice(0, 90)}"`}. An ordinary message.
+        {message.title && `, about "${message.title.slice(0, 90)}"`}. Not marked.
       </p>
     );
   }

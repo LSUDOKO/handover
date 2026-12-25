@@ -1,5 +1,6 @@
 .report {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--gap-section);
 }
 
@@ -63,6 +64,11 @@
   font-size: clamp(3.75rem, 14vw, 13rem);
   line-height: 0.84;
   letter-spacing: 0.002em;
+}
+
+.slow .report-title {
+  font-size: min(12.8vw, 11.6rem);
+  white-space: nowrap;
 }
 
 .quiet .report-title {
@@ -187,6 +193,11 @@
 }
 
 @media (max-width: 48rem) {
+  .slow .report-title {
+    font-size: 22vw;
+    white-space: normal;
+  }
+
   .report-tortoise {
     position: static;
     width: 62%;

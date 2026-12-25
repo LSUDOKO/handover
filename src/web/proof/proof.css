@@ -77,6 +77,26 @@
 
 .proof-table th,
 .proof-table td {
+  padding: 1.1rem 1.75rem;
+  vertical-align: middle;
+}
+
+.proof-table tbody tr {
+  border-top: 2px solid var(--sky);
+}
+
+.proof-table tbody th {
+  font-size: 1.1875rem;
+}
+
+.proof-table tbody th span {
+  display: block;
+  color: var(--soft);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.proof-table td {
   font-size: 1.5rem;
   font-weight: 700;
   line-height: 1.2;
@@ -86,6 +106,10 @@
   display: block;
   font-size: 1rem;
   font-weight: 400;
+}
+
+.proof-table .ours {
+  background: var(--sky);
 }
 
 .proof-table thead tr + tr th {
@@ -150,5 +174,33 @@
 
   .proof-limits li {
     grid-template-columns: 1fr 2fr;
+  }
+}
+
+@media (max-width: 48rem) {
+  .proof-table table {
+    min-width: 0;
+  }
+
+  .proof-table table:has([colspan]) {
+    min-width: 31rem;
+  }
+
+  .proof-table th,
+  .proof-table td {
+    padding: 0.9rem 0.75rem;
+  }
+
+  .proof-table tbody th {
+    font-size: 1rem;
+  }
+
+  .proof-table td {
+    font-size: 1.0625rem;
+  }
+
+  .proof-table td span,
+  .proof-table tbody th span {
+    font-size: 0.875rem;
   }
 }

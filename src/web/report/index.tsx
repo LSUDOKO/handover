@@ -93,12 +93,16 @@ function Header({ reading, note }: { reading: Reading; note?: string }) {
   const root = useRef<HTMLElement>(null);
   const now = standing(reading);
   useMotion(root, () => {
-    gsap.from(".report-title", {
-      "--w": level === "quiet" ? "60%" : "128%",
-      duration: 1.5,
-      ease: level === "quiet" ? "elastic.out(1, 0.6)" : "press",
-      delay: 0.2,
-    });
+    gsap.fromTo(
+      ".report-title",
+      { "--w": level === "quiet" ? "60%" : "128%" },
+      {
+        "--w": `${WIDTH[level]}%`,
+        duration: 1.5,
+        ease: level === "quiet" ? "elastic.out(1, 0.6)" : "press",
+        delay: 0.2,
+      },
+    );
   }, [level]);
 
   return (

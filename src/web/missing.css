@@ -1,4 +1,5 @@
 .missing {
+  overflow-x: clip;
   display: grid;
   gap: 3rem;
   align-items: center;

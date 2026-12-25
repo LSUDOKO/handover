@@ -1,5 +1,6 @@
 .timeline {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
 }
 
@@ -154,6 +155,7 @@
 
 .timeline-detail {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
 }
 
@@ -204,6 +206,14 @@
 }
 
 @media (max-width: 48rem) {
+  .timeline-steps {
+    justify-content: space-between;
+  }
+
+  .timeline-steps p {
+    min-width: 0;
+  }
+
   .change {
     grid-template-columns: auto 1fr;
   }
