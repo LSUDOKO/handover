@@ -25,7 +25,7 @@ Handover never scores a person and never says that somebody is an attacker. It c
 
 ## Does it work?
 
-The rules, the model and the split of projects were committed before anything was scored.
+The rules, the model and the split of projects were committed before the projects below and XZ were first scored.
 
 **On 15 ordinary projects it had never seen** (28,491 messages, 816 project-months):
 
@@ -38,7 +38,7 @@ We know of no takeover attempt in these projects, so we count all of these as fa
 
 **On the XZ mailing list** it reached `watch`, the lower of its two alerts, on 21 June 2022. That is 192 days before the new co-maintainer first merged commits directly, and 647 days before the backdoor was found. It never reached `slow down`. The keyword search did, on the same day, but it also raises about eight times as many of those alarms on ordinary projects.
 
-**Our first version missed XZ completely.** Its limits came from single messages and had never been set on whole projects. We then lowered them all by one factor, chosen on ten other ordinary projects inside a budget fixed beforehand, left the rules alone, and scored once more. By then we had seen the XZ result, so XZ is a case study here and not a blind test. Both scorings are in the repository: [first](model/results/first), [second](model/results).
+**Our first version missed XZ completely.** Its limits came from single messages and had never been set on whole projects. We then lowered them all by one factor, chosen on ten other ordinary projects inside a budget that was set after the first scoring but before any factor was tried, left the rules alone, and scored once more. By then we had seen the XZ result, so XZ is a case study here and not a blind test. Both scorings are in the repository: [first](model/results/first), [second](model/results).
 
 ### The messages
 

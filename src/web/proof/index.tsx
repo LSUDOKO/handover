@@ -118,7 +118,7 @@ export default function ProofPage() {
           A list of phrases such as "hand over" is simple and free, so a trained model has to earn
           its place. Both read the same messages, and the same rules came after them. The keywords
           went further on XZ. They also said slow down {keywords.slow.times} times on ordinary
-          projects, and an alarm that rings so often is easy to ignore.
+          projects, and false alarms make a real one easy to ignore.
         </p>
         <Table name="Alerts by the model and by keywords">
           <thead>
