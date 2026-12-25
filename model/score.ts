@@ -1,3 +1,5 @@
+import type { Level, Reading } from "../src/engine/types";
+
 export interface Counts {
   precision: number;
   recall: number;
@@ -54,4 +56,19 @@ export function kappa(a: readonly number[], b: readonly number[]): number {
   const [pa, pb] = [a, b].map((l) => l.reduce((s, x) => s + x, 0) / n) as [number, number];
   const chance = pa * pb + (1 - pa) * (1 - pb);
   return chance === 1 ? 1 : (same - chance) / (1 - chance);
+}
+
+const day = (at: number) => new Date(at).toISOString().slice(0, 10);
+
+/** The days on which a reading rose to a level. */
+export function episodes(reading: Reading, level: Level): string[] {
+  const order: Level[] = ["quiet", "watch", "slow"];
+  const starts: string[] = [];
+  let up = false;
+  for (const moment of reading.moments) {
+    const now = order.indexOf(moment.level) >= order.indexOf(level);
+    if (now && !up) starts.push(day(moment.at));
+    up = now;
+  }
+  return starts;
 }

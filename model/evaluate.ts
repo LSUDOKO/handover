@@ -9,24 +9,12 @@ import type { Classifier } from "../src/engine/classify";
 import { keywords } from "../src/engine/keywords";
 import { model } from "../src/engine/model";
 import { read } from "../src/engine/read";
-import type { Conversation, Level, Reading } from "../src/engine/types";
+import type { Conversation } from "../src/engine/types";
 import projects from "./projects.json";
+import { episodes } from "./score";
 
 const MONTH = 30.44 * 86_400_000;
 const day = (at: number) => new Date(at).toISOString().slice(0, 10);
-
-/** How many separate times a reading rose to a level, and when. */
-function episodes(reading: Reading, level: Level): string[] {
-  const order: Level[] = ["quiet", "watch", "slow"];
-  const starts: string[] = [];
-  let up = false;
-  for (const moment of reading.moments) {
-    const now = order.indexOf(moment.level) >= order.indexOf(level);
-    if (now && !up) starts.push(day(moment.at));
-    up = now;
-  }
-  return starts;
-}
 
 const [set, dir, flag] = process.argv.slice(2);
 if (!set || !dir) throw new Error("Name a set of projects and the folder with their messages.");
