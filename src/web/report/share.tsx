@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import { shareable } from "../../engine/report";
 import type { Reading } from "../../engine/types";
 import { count } from "../content/format";
 import { backend } from "../lib/backend";
@@ -41,13 +42,15 @@ export function Share({ reading }: { reading: Reading }) {
         <p className="hint">It stops working in 30 days.</p>
       </div>
     );
+  const kept = shareable(reading).messages.length;
   return (
     <div className="share-box">
       <h3>Before you share</h3>
       <ul>
         <li>
-          We store this report: {count(reading.messageCount, "public message")} with their authors,
-          dates and links, and our scores for them.
+          We store the result and the {count(kept, "message")} behind the alerts, out of{" "}
+          {reading.messageCount} we read. With them go their authors, dates and links, and our
+          scores.
         </li>
         <li>Anybody who has the link can read it. We do not list it anywhere.</li>
         <li>It is deleted after 30 days.</li>

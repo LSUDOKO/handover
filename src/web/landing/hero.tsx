@@ -23,6 +23,8 @@ export function Hero() {
     const tags = at(".hero-tags .tag");
     const calm = getComputedStyle(word).getPropertyValue("--w").trim();
     const wide = Number.parseFloat(calm);
+    // On a phone the headline fills the width, so a message goes straight to its place below it.
+    const small = matchMedia("(max-width: 48rem)").matches;
     const story = gsap.timeline({ delay: 0.15 });
 
     const walk = (
@@ -61,11 +63,11 @@ export function Hero() {
           tag,
           {
             x: () => -tag.offsetLeft - tag.offsetWidth - 80,
-            y: () => word.offsetHeight * (0.06 + 0.3 * i) - tag.offsetTop,
+            y: () => (small ? 0 : word.offsetHeight * (0.06 + 0.3 * i) - tag.offsetTop),
             rotate: 0,
           },
           {
-            x: () => head.offsetWidth * (0.42 - i * 0.16) - tag.offsetLeft,
+            x: () => (small ? 0 : head.offsetWidth * (0.42 - i * 0.16) - tag.offsetLeft),
             duration: 0.5,
             ease: "press",
           },
@@ -84,7 +86,7 @@ export function Hero() {
           y: 0,
           rotate: (_, tag: HTMLElement) => Number(tag.dataset.tilt),
           duration: 0.9,
-          ease: "back.out(1.6)",
+          ease: "back.out(1)",
           stagger: 0.05,
         },
         2.95,

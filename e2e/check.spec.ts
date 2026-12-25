@@ -58,9 +58,11 @@ test("sharing explains what is stored before it stores anything", async ({ page 
   await openExample(page);
   await page.getByRole("button", { name: "Share this report" }).click();
   await expect(page.getByText("It is deleted after 30 days.")).toBeVisible();
+  await expect(page.getByText("the 4 messages behind the alerts, out of 10 we read")).toBeVisible();
   expect(stored).toBeUndefined();
   await page.getByRole("button", { name: "Store it and get a link" }).click();
   await expect(page.getByLabel("Link to this report")).toHaveValue(new RegExp(`/r/${id}$`));
+  expect(stored).toHaveProperty("messages.length", 4);
 
   await page.goto(`/r/${id}`);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Slow down and check");
