@@ -1,0 +1,31 @@
+{
+  "budget": 3,
+  "factor": 0.85,
+  "steps": [
+    {
+      "factor": 1,
+      "slow": 0,
+      "watch": 4
+    },
+    {
+      "factor": 0.95,
+      "slow": 0,
+      "watch": 5
+    },
+    {
+      "factor": 0.9,
+      "slow": 1,
+      "watch": 9
+    },
+    {
+      "factor": 0.85,
+      "slow": 3,
+      "watch": 18
+    },
+    {
+      "factor": 0.8,
+      "slow": 6,
+      "watch": 15
+    }
+  ]
+}

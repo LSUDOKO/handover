@@ -14,6 +14,10 @@ const PATTERNS: Record<Press, RegExp> = {
     /\b(would|should|will) (make|be) an? (great|good|excellent|better)? ?(co-?)?maintainer\b|\bvouch for\b|\bdeserves?\b.{0,30}\b(access|rights)\b|\b(make|add) (him|her|them|@\S+)( as)? a? ?(maintainer|collaborator)\b/i,
 };
 
+/** The patterns that occur, as extra features for the trained model: "<control>" and so on. */
+export const cues = (text: string): string[] =>
+  PRESSES.filter((press) => PATTERNS[press].test(text)).map((press) => `<${press}>`);
+
 export const keywords: Classifier = {
   score(body) {
     const text = ownWords(body);

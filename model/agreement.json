@@ -1,0 +1,33 @@
+{
+  "messages": 2210,
+  "labels": {
+    "hurry": {
+      "kappa": 0.909,
+      "first": 174,
+      "second": 158,
+      "both": 152,
+      "different": 28
+    },
+    "blame": {
+      "kappa": 0.685,
+      "first": 298,
+      "second": 205,
+      "both": 181,
+      "different": 141
+    },
+    "control": {
+      "kappa": 0.946,
+      "first": 404,
+      "second": 408,
+      "both": 388,
+      "different": 36
+    },
+    "vouch": {
+      "kappa": 0.83,
+      "first": 60,
+      "second": 55,
+      "both": 48,
+      "different": 19
+    }
+  }
+}

@@ -1,0 +1,307 @@
+{
+  "set": "heldOut",
+  "model": [
+    {
+      "project": "BurntSushi/ripgrep",
+      "messages": 2310,
+      "months": 35.6,
+      "from": "2024-01-06",
+      "to": "2026-12-25",
+      "pressing": 24,
+      "watch": ["2024-04-16"],
+      "slow": []
+    },
+    {
+      "project": "PyMySQL/PyMySQL",
+      "messages": 2115,
+      "months": 121.6,
+      "from": "2016-11-04",
+      "to": "2026-12-24",
+      "pressing": 17,
+      "watch": [],
+      "slow": []
+    },
+    {
+      "project": "benjaminp/six",
+      "messages": 1284,
+      "months": 193,
+      "from": "2010-11-23",
+      "to": "2026-12-22",
+      "pressing": 6,
+      "watch": [],
+      "slow": []
+    },
+    {
+      "project": "gorilla/mux",
+      "messages": 1769,
+      "months": 103,
+      "from": "2018-05-24",
+      "to": "2026-12-24",
+      "pressing": 35,
+      "watch": ["2021-12-14", "2022-06-12"],
+      "slow": []
+    },
+    {
+      "project": "htop-dev/htop",
+      "messages": 1672,
+      "months": 13.3,
+      "from": "2025-11-14",
+      "to": "2026-12-23",
+      "pressing": 12,
+      "watch": [],
+      "slow": []
+    },
+    {
+      "project": "jazzband/pip-tools",
+      "messages": 1806,
+      "months": 31.2,
+      "from": "2024-05-18",
+      "to": "2026-12-25",
+      "pressing": 12,
+      "watch": [],
+      "slow": []
+    },
+    {
+      "project": "jqlang/jq",
+      "messages": 2098,
+      "months": 27.2,
+      "from": "2024-09-18",
+      "to": "2026-12-25",
+      "pressing": 15,
+      "watch": ["2024-10-11"],
+      "slow": []
+    },
+    {
+      "project": "junegunn/fzf",
+      "messages": 1853,
+      "months": 16.1,
+      "from": "2025-08-22",
+      "to": "2026-12-25",
+      "pressing": 4,
+      "watch": [],
+      "slow": []
+    },
+    {
+      "project": "libexpat/libexpat",
+      "messages": 2242,
+      "months": 38.2,
+      "from": "2023-10-19",
+      "to": "2026-12-25",
+      "pressing": 6,
+      "watch": ["2025-04-04"],
+      "slow": []
+    },
+    {
+      "project": "mawww/kakoune",
+      "messages": 2207,
+      "months": 43.4,
+      "from": "2023-05-10",
+      "to": "2026-12-23",
+      "pressing": 18,
+      "watch": ["2024-01-02"],
+      "slow": []
+    },
+    {
+      "project": "sirupsen/logrus",
+      "messages": 1631,
+      "months": 82.1,
+      "from": "2020-02-21",
+      "to": "2026-12-24",
+      "pressing": 23,
+      "watch": [],
+      "slow": []
+    },
+    {
+      "project": "sqlalchemy/sqlalchemy",
+      "messages": 1890,
+      "months": 6.7,
+      "from": "2026-06-03",
+      "to": "2026-12-24",
+      "pressing": 1,
+      "watch": [],
+      "slow": []
+    },
+    {
+      "project": "tmux/tmux",
+      "messages": 1539,
+      "months": 2.5,
+      "from": "2026-10-08",
+      "to": "2026-12-25",
+      "pressing": 5,
+      "watch": [],
+      "slow": []
+    },
+    {
+      "project": "tornadoweb/tornado",
+      "messages": 2407,
+      "months": 69.4,
+      "from": "2021-03-13",
+      "to": "2026-12-24",
+      "pressing": 7,
+      "watch": [],
+      "slow": []
+    },
+    {
+      "project": "universal-ctags/ctags",
+      "messages": 1668,
+      "months": 32.7,
+      "from": "2024-04-03",
+      "to": "2026-12-25",
+      "pressing": 9,
+      "watch": [],
+      "slow": []
+    }
+  ],
+  "keywords": [
+    {
+      "project": "BurntSushi/ripgrep",
+      "messages": 2310,
+      "months": 35.6,
+      "from": "2024-01-06",
+      "to": "2026-12-25",
+      "pressing": 266,
+      "watch": ["2024-01-31", "2024-08-29", "2024-11-13", "2026-07-21", "2026-10-31"],
+      "slow": ["2024-04-17", "2024-05-12", "2026-12-09"]
+    },
+    {
+      "project": "PyMySQL/PyMySQL",
+      "messages": 2115,
+      "months": 121.6,
+      "from": "2016-11-04",
+      "to": "2026-12-24",
+      "pressing": 37,
+      "watch": ["2017-12-09", "2022-02-24"],
+      "slow": []
+    },
+    {
+      "project": "benjaminp/six",
+      "messages": 1284,
+      "months": 193,
+      "from": "2010-11-23",
+      "to": "2026-12-22",
+      "pressing": 13,
+      "watch": [],
+      "slow": []
+    },
+    {
+      "project": "gorilla/mux",
+      "messages": 1769,
+      "months": 103,
+      "from": "2018-05-24",
+      "to": "2026-12-24",
+      "pressing": 51,
+      "watch": ["2019-02-11", "2021-12-17", "2022-03-26", "2026-10-04"],
+      "slow": ["2021-12-17", "2026-10-04"]
+    },
+    {
+      "project": "htop-dev/htop",
+      "messages": 1672,
+      "months": 13.3,
+      "from": "2025-11-14",
+      "to": "2026-12-23",
+      "pressing": 36,
+      "watch": ["2026-02-13", "2026-04-11", "2026-05-27", "2026-07-08", "2026-08-10", "2026-11-25"],
+      "slow": ["2026-02-13", "2026-04-11", "2026-05-27", "2026-08-10", "2026-11-25"]
+    },
+    {
+      "project": "jazzband/pip-tools",
+      "messages": 1806,
+      "months": 31.2,
+      "from": "2024-05-18",
+      "to": "2026-12-25",
+      "pressing": 52,
+      "watch": ["2024-08-27", "2024-09-05", "2025-07-20", "2025-08-20"],
+      "slow": []
+    },
+    {
+      "project": "jqlang/jq",
+      "messages": 2098,
+      "months": 27.2,
+      "from": "2024-09-18",
+      "to": "2026-12-25",
+      "pressing": 44,
+      "watch": ["2024-12-03", "2025-07-25", "2026-08-16"],
+      "slow": ["2026-08-16", "2026-10-09"]
+    },
+    {
+      "project": "junegunn/fzf",
+      "messages": 1853,
+      "months": 16.1,
+      "from": "2025-08-22",
+      "to": "2026-12-25",
+      "pressing": 31,
+      "watch": ["2025-09-10", "2025-10-13", "2026-06-30", "2026-10-20", "2026-12-09"],
+      "slow": ["2025-11-28", "2025-12-12", "2026-08-12"]
+    },
+    {
+      "project": "libexpat/libexpat",
+      "messages": 2242,
+      "months": 38.2,
+      "from": "2023-10-19",
+      "to": "2026-12-25",
+      "pressing": 29,
+      "watch": ["2024-03-12", "2025-09-22", "2025-12-17", "2026-09-08", "2026-11-10", "2026-12-19"],
+      "slow": ["2025-12-17", "2026-12-23"]
+    },
+    {
+      "project": "mawww/kakoune",
+      "messages": 2207,
+      "months": 43.4,
+      "from": "2023-05-10",
+      "to": "2026-12-23",
+      "pressing": 60,
+      "watch": ["2023-11-26", "2025-01-23", "2025-09-16", "2026-06-27"],
+      "slow": ["2023-12-14", "2025-01-23"]
+    },
+    {
+      "project": "sirupsen/logrus",
+      "messages": 1631,
+      "months": 82.1,
+      "from": "2020-02-21",
+      "to": "2026-12-24",
+      "pressing": 30,
+      "watch": ["2022-12-29"],
+      "slow": []
+    },
+    {
+      "project": "sqlalchemy/sqlalchemy",
+      "messages": 1890,
+      "months": 6.7,
+      "from": "2026-06-03",
+      "to": "2026-12-24",
+      "pressing": 26,
+      "watch": ["2026-08-22"],
+      "slow": ["2026-09-24"]
+    },
+    {
+      "project": "tmux/tmux",
+      "messages": 1539,
+      "months": 2.5,
+      "from": "2026-10-08",
+      "to": "2026-12-25",
+      "pressing": 53,
+      "watch": ["2026-10-18"],
+      "slow": ["2026-11-14"]
+    },
+    {
+      "project": "tornadoweb/tornado",
+      "messages": 2407,
+      "months": 69.4,
+      "from": "2021-03-13",
+      "to": "2026-12-24",
+      "pressing": 44,
+      "watch": ["2022-02-27", "2026-10-01"],
+      "slow": ["2026-10-01"]
+    },
+    {
+      "project": "universal-ctags/ctags",
+      "messages": 1668,
+      "months": 32.7,
+      "from": "2024-04-03",
+      "to": "2026-12-25",
+      "pressing": 34,
+      "watch": ["2026-12-20"],
+      "slow": ["2026-12-20"]
+    }
+  ]
+}
