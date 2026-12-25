@@ -1,0 +1,33 @@
+{
+  "seed": 20261225,
+  "calibration": [
+    "borgbackup/borg",
+    "giampaolo/psutil",
+    "keepassxreboot/keepassxc",
+    "madler/zlib",
+    "minimistjs/minimist",
+    "moment/luxon",
+    "pexpect/pexpect",
+    "pygments/pygments",
+    "sharkdp/bat",
+    "simonw/datasette"
+  ],
+  "heldOut": [
+    "BurntSushi/ripgrep",
+    "PyMySQL/PyMySQL",
+    "benjaminp/six",
+    "gorilla/mux",
+    "htop-dev/htop",
+    "jazzband/pip-tools",
+    "jqlang/jq",
+    "junegunn/fzf",
+    "libarchive/libarchive",
+    "libexpat/libexpat",
+    "mawww/kakoune",
+    "sirupsen/logrus",
+    "sqlalchemy/sqlalchemy",
+    "tmux/tmux",
+    "tornadoweb/tornado",
+    "universal-ctags/ctags"
+  ]
+}

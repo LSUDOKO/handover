@@ -12,7 +12,8 @@
   },
   "kv_namespaces": [{ "binding": "REPORTS", "id": "66b6cae1f6bf41d281d0997e88f4f687" }],
   "ratelimits": [
-    { "name": "LIMIT", "namespace_id": "5101", "simple": { "limit": 30, "period": 60 } }
+    { "name": "LIMIT", "namespace_id": "5101", "simple": { "limit": 20, "period": 60 } },
+    { "name": "ARCHIVE_LIMIT", "namespace_id": "5102", "simple": { "limit": 300, "period": 60 } }
   ],
   // Only failures are logged, not visits.
   "observability": { "enabled": true, "logs": { "invocation_logs": false } }
