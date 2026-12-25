@@ -316,11 +316,11 @@
 
   .slabs {
     flex: none;
-    height: 7rem;
+    height: 11.5rem;
   }
 
   .stage-now {
-    min-height: 19rem;
+    min-height: 15rem;
     align-self: start;
   }
 }

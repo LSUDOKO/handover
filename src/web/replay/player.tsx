@@ -225,7 +225,7 @@ function Scene({ frame, frames }: { frame: Frame; frames: Frame[] }) {
         ) : (
           "It is reported in public."
         )}{" "}
-        {since > 0 && `Handover had reached its first alert ${span(since)} before.`}
+        {since > 0 && `Handover had reached watch ${span(since)} before.`}
       </p>
     </div>
   );
