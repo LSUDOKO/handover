@@ -60,7 +60,7 @@ export interface Reading {
   to: number;
   messageCount: number;
   accountCount: number;
-  /** Messages the classifier cannot judge, mostly because they are not in English. */
+  /** Messages the classifier cannot judge: logs, code or a language other than English. */
   unread: number;
   messages: ReadMessage[];
   /** One entry each time the level or its signals changed. */

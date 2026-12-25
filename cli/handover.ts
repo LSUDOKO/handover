@@ -40,7 +40,9 @@ export function markdown(reading: Reading): string {
     `**${HEAD[now.level]}**`,
     "",
     `Read ${reading.messageCount} messages by ${reading.accountCount} accounts, from ${day(reading.from)} to ${day(reading.to)}.` +
-      (reading.unread > 0 ? ` ${reading.unread} were not in English and could not be judged.` : ""),
+      (reading.unread > 0
+        ? ` ${reading.unread} could not be judged: logs, code or a language other than English.`
+        : ""),
   ];
   const shown = now.level === "quiet" ? peak : now;
   if (shown.level === "quiet") return `${lines.join("\n")}\n`;

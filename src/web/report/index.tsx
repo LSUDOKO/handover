@@ -158,7 +158,7 @@ function Header({ reading, note }: { reading: Reading; note?: string }) {
       <p className="report-unread">
         {reading.unread === 0
           ? "We could judge every message."
-          : `We could not judge ${count(reading.unread, "message")}, mostly because they are not in English.`}{" "}
+          : `We could not judge ${count(reading.unread, "message")}: logs, code or a language other than English.`}{" "}
         Private messages are not part of this.
       </p>
       {keepers.length > 0 && (
