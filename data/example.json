@@ -1,0 +1,16 @@
+{
+  "name": "paper-kite",
+  "source": "replay",
+  "messages": [
+    { "id": "1", "at": 1704099600000, "author": "Mara", "keeper": true, "thread": "1", "title": "1.8 is out", "opener": true, "body": "Paper Kite 1.8 is out. Small release, two fixes. Happy new year to everyone who still flies this thing." },
+    { "id": "2", "at": 1708333200000, "author": "Teo Lindgren", "keeper": false, "thread": "2", "title": "Add gzip support", "opener": true, "body": "Here is a patch that adds gzip support. Tests are included. I am glad to change anything you want." },
+    { "id": "3", "at": 1708938000000, "author": "Mara", "keeper": true, "thread": "2", "title": "Add gzip support", "opener": false, "body": "Thanks Teo, this looks useful. I am travelling for work and will read it properly when I am back." },
+    { "id": "4", "at": 1711443600000, "author": "ruben_k", "keeper": false, "thread": "2", "title": "Add gzip support", "opener": false, "body": "It has been weeks and this is still not merged. How long does it take to read one patch? Other people depend on this library." },
+    { "id": "5", "at": 1711616400000, "author": "Mara", "keeper": true, "thread": "2", "title": "Add gzip support", "opener": false, "body": "I hear you. I do this in the evenings, and there have not been many free ones lately. It is on my list." },
+    { "id": "6", "at": 1713171600000, "author": "Oana P", "keeper": false, "thread": "3", "title": "Crash on empty files", "opener": true, "body": "Reading an empty file crashes with an index error on 1.8. Steps to reproduce are below. Let me know if I can test a fix." },
+    { "id": "7", "at": 1713862800000, "author": "ruben_k", "keeper": false, "thread": "4", "title": "Is this project dead?", "opener": true, "body": "No commits since January. The maintainer has clearly lost interest. This needs a new maintainer who has the time for it." },
+    { "id": "8", "at": 1714467600000, "author": "sallyfern22", "keeper": false, "thread": "4", "title": "Is this project dead?", "opener": false, "body": "Agreed. Teo Lindgren already does all the work. Why not give him commit access and let the project move on?" },
+    { "id": "9", "at": 1714640400000, "author": "Mara", "keeper": true, "thread": "4", "title": "Is this project dead?", "opener": false, "body": "It is not dead, I am only slow. You may be right that I should let somebody help more. Let me think about it." },
+    { "id": "10", "at": 1715245200000, "author": "ruben_k", "keeper": false, "thread": "2", "title": "Add gzip support", "opener": false, "body": "Still nothing. You are ignoring the people who want to keep this alive. Hand it over to someone who cares." }
+  ]
+}
