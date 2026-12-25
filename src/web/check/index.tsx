@@ -205,8 +205,9 @@ function Settings({ keepers, token, onKeepers, onToken }: SettingsProps) {
           aria-describedby="keepers-hint"
         />
         <p id="keepers-hint" className="hint">
-          Names or accounts, with commas between them. A mailing list or a file does not say who the
-          maintainers are, and messages by them are never counted as pressing.
+          Names or accounts, with commas between them. Their own messages are never counted as
+          pressing. A mailing list or a file does not say who they are, so without a name we take
+          the person who wrote most.
         </p>
       </div>
       <details>

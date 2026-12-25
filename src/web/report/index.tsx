@@ -105,6 +105,8 @@ function Header({ reading, note }: { reading: Reading; note?: string }) {
     );
   }, [level]);
 
+  const keepers = [...new Set(reading.messages.filter((m) => m.keeper).map((m) => m.author))];
+
   return (
     <header className={`report-head ${level}`} ref={root}>
       {note && <p className="report-note">{note}</p>}
@@ -159,6 +161,14 @@ function Header({ reading, note }: { reading: Reading; note?: string }) {
           : `We could not judge ${count(reading.unread, "message")}, mostly because they are not in English.`}{" "}
         Private messages are not part of this.
       </p>
+      {keepers.length > 0 && (
+        <p className="report-unread">
+          We took {keepers.slice(0, 3).join(", ")}
+          {keepers.length > 3 && ` and ${keepers.length - 3} more`} as{" "}
+          {keepers.length === 1 ? "the person who holds" : "the people who hold"} the keys, and
+          never count their messages as pressing.
+        </p>
+      )}
     </header>
   );
 }

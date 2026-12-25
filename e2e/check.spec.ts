@@ -6,7 +6,7 @@ test("the field on the landing page leads to a report", async ({ page }) => {
   await page.getByLabel("GitHub repository or mailing-list link").fill("owner/repo");
   await page.getByRole("button", { name: "Check", exact: true }).click();
   await expect(page).toHaveURL(/\/check\?source=owner%2Frepo$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Slow down and check");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Worth a second look");
   await expect(page.getByText("owner/repo", { exact: true })).toBeVisible();
   const original = page.getByRole("link", { name: "Open the original" }).first();
   await expect(original).toHaveAttribute("href", /^https:\/\/github\.com\/owner\/repo\//);
@@ -92,6 +92,8 @@ test("a reading can be stopped", async ({ page }) => {
 });
 
 const THREAD = [
+  "Dan (2024-04-01): Version 1.2 is out.",
+  "Dan (2024-04-02): Thank you for the reports.",
   "Ann (2024-05-01): You clearly lost interest. This project needs a new maintainer.",
   "Bob (2024-05-02): Agreed. Please add another maintainer now, how much longer?",
   "Cat (2024-05-03): You ignore everybody. Hand over the project to someone with time.",
@@ -107,6 +109,7 @@ test("pasted text stays in the tab until drafts are asked for", async ({ page })
   await page.getByLabel(/paste a thread/).fill(THREAD);
   await page.getByRole("button", { name: "Read this text" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Slow down and check");
+  await expect(page.getByText("We took Dan as the person who holds the keys")).toBeVisible();
   expect(sent).toEqual([]);
   await page.getByRole("button", { name: "Draft replies" }).click();
   await expect(page.getByRole("textbox", { name: "Take time" })).toBeVisible();
