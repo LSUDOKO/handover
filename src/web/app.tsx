@@ -9,6 +9,7 @@ const Landing = lazy(() => import("./landing"));
 const Check = lazy(() => import("./check"));
 const Shared = lazy(() => import("./report/shared"));
 const Replay = lazy(() => import("./replay"));
+const Keys = lazy(() => import("./keys"));
 const Plan = lazy(() => import("./plan"));
 const Proof = lazy(() => import("./proof"));
 const Missing = lazy(() => import("./missing"));
@@ -45,6 +46,7 @@ export function App() {
             <Route path="/check" component={Check} />
             <Route path="/r/:id" component={Shared} />
             <Route path="/replay" component={Replay} />
+            <Route path="/keys" component={Keys} />
             <Route path="/plan" component={Plan} />
             <Route path="/proof" component={Proof} />
             <Route component={Missing} />

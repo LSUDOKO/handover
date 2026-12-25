@@ -24,7 +24,7 @@ export function Ribbon() {
     );
   });
   return (
-    <div ref={root}>
+    <div ref={root} className="ribbon-clip">
       <svg className="ribbon" viewBox="0 0 1440 420" aria-hidden="true">
         <path
           id="ribbon-path"

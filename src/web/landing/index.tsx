@@ -1,6 +1,7 @@
 import { usePage } from "../ui/page";
 import { Faq } from "./faq";
 import { Hero } from "./hero";
+import { KeyMoves } from "./key-moves";
 import { Limits } from "./limits";
 import { Line } from "./line";
 import { Numbers } from "./numbers";
@@ -21,6 +22,7 @@ export default function Landing() {
       <Teaser />
       <Numbers />
       <Limits />
+      <KeyMoves />
       <Faq />
     </>
   );

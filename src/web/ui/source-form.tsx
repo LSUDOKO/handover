@@ -4,12 +4,23 @@ import "./source-form.css";
 interface Props {
   initial?: string;
   onCheck: (source: string) => void;
+  label?: string;
+  placeholder?: string;
+  /** Said when the field is empty. */
+  empty?: string;
   /** Extra settings, shown below the field. */
   children?: ReactNode;
 }
 
-/** The one question the site asks: which public conversation should we read? */
-export function SourceForm({ initial = "", onCheck, children }: Props) {
+/** One field and one button: which conversation, or which package, should we read? */
+export function SourceForm({
+  initial = "",
+  onCheck,
+  label = "GitHub repository or mailing-list link",
+  placeholder = "owner/repo",
+  empty = "Type a repository, such as owner/repo, or paste a link to a public list.",
+  children,
+}: Props) {
   const id = useId();
   const [source, setSource] = useState(initial);
   const [missing, setMissing] = useState(false);
@@ -25,7 +36,7 @@ export function SourceForm({ initial = "", onCheck, children }: Props) {
         if (value) onCheck(value);
       }}
     >
-      <label htmlFor={id}>GitHub repository or mailing-list link</label>
+      <label htmlFor={id}>{label}</label>
       <div className="source-row">
         <input
           id={id}
@@ -35,7 +46,7 @@ export function SourceForm({ initial = "", onCheck, children }: Props) {
             setSource(event.target.value);
             setMissing(false);
           }}
-          placeholder="owner/repo"
+          placeholder={placeholder}
           autoComplete="off"
           autoCapitalize="none"
           spellCheck={false}
@@ -48,7 +59,7 @@ export function SourceForm({ initial = "", onCheck, children }: Props) {
       </div>
       {missing && (
         <p id={`${id}-error`} className="source-error" role="alert">
-          Type a repository, such as owner/repo, or paste a link to a public list.
+          {empty}
         </p>
       )}
       {children}

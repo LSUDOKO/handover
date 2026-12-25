@@ -88,7 +88,7 @@ export function Line() {
         <svg viewBox="0 0 1344 1500" preserveAspectRatio="none" aria-hidden="true">
           <path className="line-ghost" d={PATH} />
           <path className="line-ink" d={PATH} />
-          <circle className="line-head" r="20" />
+          <path className="line-head" d="M0 0h0.01" />
         </svg>
         <ol>
           {STEPS.map(({ art, name, text }) => (

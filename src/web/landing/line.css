@@ -30,8 +30,9 @@
   stroke: var(--cobalt);
 }
 
-.line-head {
-  fill: var(--black);
+.line-map .line-head {
+  stroke: var(--black);
+  stroke-width: 40;
   visibility: hidden;
 }
 
@@ -108,6 +109,10 @@
 
   .line-map path {
     stroke-width: 10;
+  }
+
+  .line-map .line-head {
+    stroke-width: 24;
   }
 
   .line-step:nth-child(n) {

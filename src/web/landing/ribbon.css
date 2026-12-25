@@ -1,3 +1,7 @@
+.ribbon-clip {
+  overflow-x: clip;
+}
+
 .ribbon {
   --w: 74%;
   width: 100%;

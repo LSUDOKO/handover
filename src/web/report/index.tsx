@@ -215,9 +215,14 @@ function Next({ level }: { level: Level }) {
             ? "The best time to decide who could take over one day is when nobody is asking."
             : "Sharing the work is a good thing. The plan spreads it over months and keeps a second person in the loop."}
         </p>
-        <Link href="/plan" className="button">
-          Make a handover plan
-        </Link>
+        <p className="report-jump">
+          <Link href="/plan" className="button">
+            Make a handover plan
+          </Link>
+          <Link href="/keys" className="button plain">
+            See who publishes it on npm
+          </Link>
+        </p>
       </div>
       <Art name="clipboard" />
     </section>

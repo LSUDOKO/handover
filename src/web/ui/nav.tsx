@@ -5,6 +5,7 @@ import "./nav.css";
 
 const LINKS = [
   ["/replay", "The XZ story"],
+  ["/keys", "Key history"],
   ["/plan", "Handover plan"],
   ["/proof", "How we measured"],
 ] as const;
