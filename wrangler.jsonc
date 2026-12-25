@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "handover",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  // Pages are static files. Only /api/ runs code: it reads mailing-list archives, keeps the
+  // reports people choose to share, and asks a language model for summaries and reply drafts.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "kv_namespaces": [{ "binding": "REPORTS", "id": "66b6cae1f6bf41d281d0997e88f4f687" }],
+  "ratelimits": [
+    { "name": "LIMIT", "namespace_id": "5101", "simple": { "limit": 30, "period": 60 } }
+  ],
+  // Only failures are logged, not visits.
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } }
+}
