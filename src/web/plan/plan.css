@@ -214,3 +214,13 @@
     background: none;
   }
 }
+
+@media (max-width: 48rem) {
+  .plan-title {
+    font-size: 15vw;
+  }
+
+  .plan-head img {
+    display: none;
+  }
+}

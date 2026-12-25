@@ -1,0 +1,137 @@
+.proof {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap-section);
+}
+
+.proof > header .lead {
+  max-width: 54ch;
+  margin-top: 1.5rem;
+}
+
+.proof > section > .title {
+  margin-bottom: 1.5rem;
+  font-size: clamp(2.25rem, 5.6vw, 5.25rem);
+}
+
+.proof > section > p {
+  max-width: 62ch;
+  font-size: 1.1875rem;
+}
+
+.proof dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.5rem 2.5rem;
+  margin-block: 2.5rem;
+}
+
+.proof dl > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 3px solid currentColor;
+}
+
+.proof dt {
+  max-width: 24ch;
+  line-height: 1.35;
+}
+
+.proof dd {
+  --w: 116%;
+  display: flex;
+  align-items: end;
+  min-height: 0.9em;
+  font-size: clamp(3.25rem, 6.4vw, 6rem);
+}
+
+.proof dd.date {
+  --w: 74%;
+  font-size: clamp(2.25rem, 4.2vw, 4rem);
+  line-height: 0.95;
+}
+
+.proof-early {
+  padding: clamp(1.5rem, 4.5vw, 4.5rem);
+  border-radius: clamp(1.75rem, 3vw, 3rem);
+  background: var(--cobalt);
+  color: var(--white);
+}
+
+.proof-table {
+  margin-top: 2rem;
+  border-radius: 1.75rem;
+  background: var(--white);
+  overflow-x: auto;
+}
+
+.proof-table table {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.proof-table th,
+.proof-table td {
+  padding: 1.25rem 1.75rem;
+  vertical-align: middle;
+}
+
+.proof-table tbody tr {
+  border-top: 2px solid var(--sky);
+}
+
+.proof-table tbody th {
+  width: 50%;
+  font-size: 1.1875rem;
+}
+
+.proof-table tbody th span {
+  display: block;
+  color: var(--soft);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.proof-table td {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.proof-table td:nth-child(2),
+.proof-table th:nth-child(2) {
+  background: var(--sky);
+}
+
+.proof-limits ul {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+}
+
+.proof-limits li {
+  display: grid;
+  gap: 0.5rem 2rem;
+  padding: 1.5rem 1.75rem;
+  border-radius: 1.5rem;
+  background: var(--sky);
+}
+
+.proof-limits h3 {
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+
+.proof-limits p {
+  max-width: 60ch;
+}
+
+@media (min-width: 48rem) {
+  .proof-limits li {
+    grid-template-columns: 1fr 2fr;
+  }
+}

@@ -21,7 +21,6 @@ export function Replies({ reading, confidential }: Props) {
   const [state, setState] = useState<State>({ is: confidential ? "asking" : "writing" });
   const [attempt, setAttempt] = useState(confidential ? 0 : 1);
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: a new attempt asks again.
   useEffect(() => {
     if (attempt === 0) return;
     let current = true;
