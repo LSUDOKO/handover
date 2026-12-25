@@ -95,6 +95,50 @@ test("with reduced motion everything is in place at once", async ({ browser }) =
   await context.close();
 });
 
+for (const width of [390, 1440])
+  for (const reducedMotion of ["reduce", "no-preference"] as const)
+    test(`landing at ${width} px, motion ${reducedMotion}: no sideways swipe, no bubble on text`, async ({
+      browser,
+    }) => {
+      const context = await browser.newContext({
+        reducedMotion,
+        isMobile: width < 700,
+        viewport: { width, height: 850 },
+      });
+      const page = await context.newPage();
+      await page.goto("/");
+      const covered = () =>
+        page.evaluate(() => {
+          const lines = [
+            ...document.querySelectorAll("main h1, .statement-text, .hero-ask"),
+          ].flatMap((text) => {
+            const range = document.createRange();
+            range.selectNodeContents(text);
+            return [...range.getClientRects()];
+          });
+          return [...document.querySelectorAll("main .tag")]
+            .filter((tag) => {
+              const a = tag.getBoundingClientRect();
+              return lines.some(
+                (b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top,
+              );
+            })
+            .map((tag) => tag.textContent);
+        });
+      await expect(page.locator(".hero-tags .tag")).toHaveCount(3);
+      // The opening takes about four seconds, and the bubbles cross the words during it.
+      if (reducedMotion === "no-preference") await page.waitForTimeout(6000);
+      await expect.poll(covered).toEqual([]);
+      await page.locator(".statement-tags").scrollIntoViewIfNeeded();
+      await page.waitForTimeout(1500);
+      await expect.poll(covered).toEqual([]);
+      const { cssContentSize } = await (await context.newCDPSession(page)).send(
+        "Page.getLayoutMetrics",
+      );
+      expect(cssContentSize.width).toBe(width);
+      await context.close();
+    });
+
 test("the menu opens on a small screen and closes with Escape", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 });
   await page.goto("/");

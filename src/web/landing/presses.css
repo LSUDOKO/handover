@@ -10,6 +10,8 @@
   display: flex;
   gap: clamp(0.75rem, 1.4vw, 1.25rem);
   padding-inline: var(--edge);
+  /* Text for screen readers is placed absolutely, and must stay inside the scrolling part. */
+  position: relative;
   overflow-x: auto;
 }
 
