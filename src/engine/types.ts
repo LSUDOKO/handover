@@ -28,10 +28,11 @@ export interface Conversation {
 
 export interface ReadMessage extends Message {
   scores: Scores;
+  /** Empty for messages by keepers: only pressure on them counts. */
   presses: Press[];
 }
 
-export type SignalName = "several" | "control" | "repeated" | "arrivals" | "unusual" | "favoured";
+export type SignalName = "control" | "several" | "repeated" | "arrivals" | "favoured";
 
 export interface Signal {
   name: SignalName;
@@ -59,6 +60,8 @@ export interface Reading {
   to: number;
   messageCount: number;
   accountCount: number;
+  /** Messages the classifier cannot judge, mostly because they are not in English. */
+  unread: number;
   messages: ReadMessage[];
   /** One entry each time the level or its signals changed. */
   moments: Moment[];
