@@ -3,8 +3,9 @@
  *
  *   bun scripts/replay.ts XZ_CONVERSATION.json
  *
- * The site shows April 2021 to March 2024. Messages that do not press are cut to a short extract,
- * and the script stops if that would change a single warning.
+ * The site shows April 2021 to March 2024. Only messages that press keep their text: the others are
+ * private people's words that the page does not need. The script stops if that would change a
+ * single warning.
  */
 import { model } from "../src/engine/model";
 import { read } from "../src/engine/read";
@@ -20,9 +21,7 @@ const pressing = new Set(full.messages.filter((m) => m.presses.length > 0).map((
 const messages = whole.messages
   .filter((m) => m.at >= FROM && m.at < TO)
   .map((m) => {
-    if (used.has(m.id) || pressing.has(m.id)) return m;
-    const short = m.body.slice(0, 280).replace(/\s+\S*$/, "");
-    return m.body.length <= 280 ? m : { ...m, body: `${short} …` };
+    return used.has(m.id) || pressing.has(m.id) ? m : { ...m, body: "" };
   });
 const shown = read({ ...whole, messages }, model);
 

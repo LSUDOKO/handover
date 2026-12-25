@@ -59,7 +59,7 @@ export const PROOF = {
   /** How far the limits were lowered after cross-validation. */
   sensitivity: 0.85,
   firstVersion:
-    "Our first frozen version gave no alert on XZ. Its limits came from single messages. We then set one sensitivity factor on ten other ordinary projects, inside a budget fixed beforehand, left the rules alone, and scored once more. We had seen the XZ result by then, so XZ is a case study, not a blind test.",
+    "Our first frozen version gave no alert on XZ. Its limits came from single messages. We then set one sensitivity factor on ten other ordinary projects, inside a budget that was set after the first scoring but before any factor was tried, left the rules alone, and scored once more. We had seen the XZ result by then, so XZ is a case study, not a blind test.",
   model,
   keywords,
 };
