@@ -6,9 +6,9 @@ import { SourceForm } from "../ui/source-form";
 import "./hero.css";
 
 const PUSHERS = [
-  { name: "presser-watch", says: "Any news on this??", tilt: -7 },
-  { name: "presser-megaphone", says: "Is this project dead?", tilt: 5 },
-  { name: "presser-gift", says: "Just give him access", tilt: -4 },
+  { name: "presser-watch", says: "Any news on this??", tilt: -4 },
+  { name: "presser-megaphone", says: "Is this project dead?", tilt: 3 },
+  { name: "presser-gift", says: "Just give him access", tilt: -3 },
 ] as const;
 
 export function Hero() {

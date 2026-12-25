@@ -31,13 +31,13 @@ export function Statement() {
           ),
     });
     gsap.from(".statement .tag", {
-      y: -90,
+      y: 60,
       rotate: 0,
       autoAlpha: 0,
       duration: 0.8,
       ease: "back.out(1.7)",
-      stagger: 0.25,
-      scrollTrigger: { trigger: ".statement-text", start: "top 45%" },
+      stagger: 0.15,
+      scrollTrigger: { trigger: ".statement-tags", start: "top 88%" },
     });
   });
 
@@ -52,15 +52,11 @@ export function Statement() {
           library. He did. The person he let in planted a backdoor, and it was found on 29 March
           2024. The pressing had been done in public, message by message.
         </p>
-        <span className="tag" aria-hidden="true">
-          Hurry up
-        </span>
-        <span className="tag" aria-hidden="true">
-          You have lost interest
-        </span>
-        <span className="tag" aria-hidden="true">
-          Let him in
-        </span>
+        <p className="statement-tags" aria-hidden="true">
+          <span className="tag">Hurry up</span>
+          <span className="tag">You have lost interest</span>
+          <span className="tag">Let him in</span>
+        </p>
       </div>
     </section>
   );
