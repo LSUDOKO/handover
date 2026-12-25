@@ -18,9 +18,11 @@ interface Props {
   note?: string;
   /** Opened from a link, so there is nothing to store again. */
   shared?: boolean;
+  /** Made from pasted text or a file, which may not be public. */
+  confidential?: boolean;
 }
 
-export function Report({ reading, note, shared }: Props) {
+export function Report({ reading, note, shared, confidential }: Props) {
   const { level } = reading.peak;
   const presses = useMemo(() => pressing(reading).length, [reading]);
   const moment = useMemo(() => fullest(reading), [reading]);
@@ -28,15 +30,6 @@ export function Report({ reading, note, shared }: Props) {
   return (
     <article className="report">
       <Header reading={reading} note={note} />
-
-      {level !== "quiet" && (
-        <section aria-labelledby="summary">
-          <h2 id="summary" className="display title">
-            What to say
-          </h2>
-          <Replies reading={reading} />
-        </section>
-      )}
 
       {presses > 0 && (
         <section aria-labelledby="timeline">
@@ -65,6 +58,15 @@ export function Report({ reading, note, shared }: Props) {
         </>
       )}
 
+      {level !== "quiet" && (
+        <section aria-labelledby="summary">
+          <h2 id="summary" className="display title">
+            What to say
+          </h2>
+          <Replies reading={reading} confidential={confidential} />
+        </section>
+      )}
+
       <Next level={level} />
 
       {!shared && (
@@ -74,6 +76,7 @@ export function Report({ reading, note, shared }: Props) {
           </h2>
           <p className="lead report-lead">
             A second pair of eyes helps. You can store this report and send somebody the link.
+            {confidential && " It holds the text you pasted, so share it only if you may."}
           </p>
           <Share reading={reading} />
         </section>
@@ -114,6 +117,16 @@ function Header({ reading, note }: { reading: Reading; note?: string }) {
         {level !== "quiet" && (
           <p>
             First reached on {longDate(reading.peak.at)}. {now}
+          </p>
+        )}
+        {level !== "quiet" && (
+          <p className="report-jump">
+            <a href="#timeline" className="button">
+              See the messages
+            </a>
+            <a href="#summary" className="button plain">
+              Get a calm reply
+            </a>
           </p>
         )}
       </div>

@@ -5,14 +5,25 @@ import type { Help, Reply } from "../lib/contract";
 import { CopyButton } from "../ui/copy";
 import "./replies.css";
 
-type State = { is: "writing" } | { is: "ready"; help: Help } | { is: "failed"; why: string };
+type State =
+  | { is: "asking" }
+  | { is: "writing" }
+  | { is: "ready"; help: Help }
+  | { is: "failed"; why: string };
 
-export function Replies({ reading }: { reading: Reading }) {
-  const [state, setState] = useState<State>({ is: "writing" });
-  const [attempt, setAttempt] = useState(0);
+interface Props {
+  reading: Reading;
+  /** The conversation is not public, so nothing is sent before the reader agrees. */
+  confidential?: boolean;
+}
+
+export function Replies({ reading, confidential }: Props) {
+  const [state, setState] = useState<State>({ is: confidential ? "asking" : "writing" });
+  const [attempt, setAttempt] = useState(confidential ? 0 : 1);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: a new attempt asks again.
   useEffect(() => {
+    if (attempt === 0) return;
     let current = true;
     setState({ is: "writing" });
     backend.help(reading).then(
@@ -24,6 +35,19 @@ export function Replies({ reading }: { reading: Reading }) {
     };
   }, [reading, attempt]);
 
+  if (state.is === "asking")
+    return (
+      <div className="replies-state">
+        <p>
+          We can draft replies for you. For that, up to 12 of the messages quoted on this page go to
+          a language model, with the names of accounts taken out. So far nothing you pasted has left
+          this tab.
+        </p>
+        <button type="button" className="button" onClick={() => setAttempt(1)}>
+          Draft replies
+        </button>
+      </div>
+    );
   if (state.is === "failed")
     return (
       <div role="alert" className="replies-state">

@@ -41,12 +41,14 @@ export function Paste({ onText }: { onText: (text: string) => void }) {
           rows={6}
           value={text}
           onChange={(event) => setText(event.target.value)}
+          placeholder="Ann (2024-05-01): Any news on this?"
           aria-describedby="thread-hint"
           data-lenis-prevent
         />
       </div>
       <p id="thread-hint" className="hint">
-        For conversations that have no public link. It is read in this tab and not sent anywhere.
+        For conversations without a public link. We read it in this tab and send nothing unless you
+        ask for reply drafts or share the report.
       </p>
       <div className="paste-choice">
         <button

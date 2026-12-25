@@ -15,7 +15,9 @@ import "./check.css";
 type State =
   | { is: "asking"; failed?: { why: string; at: "source" | "paste" } }
   | { is: "reading"; what: string; progress: Progress }
-  | { is: "done"; reading: Reading; note?: string };
+  | { is: "done"; reading: Reading; note?: string; confidential?: boolean };
+
+type About = { note?: string; confidential?: boolean };
 
 const TITLES = {
   asking: "Check a project | Handover",
@@ -46,8 +48,8 @@ export default function Check() {
     };
   }, []);
 
-  const finish = useCallback((conversation: Conversation, note?: string) => {
-    setState({ is: "done", reading: backend.read(conversation), note });
+  const finish = useCallback((conversation: Conversation, about: About = {}) => {
+    setState({ is: "done", reading: backend.read(conversation), ...about });
     toTop();
   }, []);
 
@@ -102,7 +104,7 @@ export default function Check() {
   };
   const parse = (text: string) => {
     try {
-      finish(backend.parse(text, settings()));
+      finish(backend.parse(text, settings()), { confidential: true });
     } catch (error) {
       setState({ is: "asking", failed: { why: (error as Error).message, at: "paste" } });
     }
@@ -114,7 +116,7 @@ export default function Check() {
   if (state.is === "done")
     return (
       <div className="wrap page">
-        <Report reading={state.reading} note={state.note} />
+        <Report reading={state.reading} note={state.note} confidential={state.confidential} />
         <p className="check-again">
           <button type="button" className="button plain" onClick={again}>
             Check another project
@@ -136,7 +138,8 @@ export default function Check() {
         <section className="check-card source-card" aria-label="Read a public project">
           <SourceForm initial={wanted} onCheck={ask}>
             <p className="hint">
-              Works with public GitHub repositories and with supported public mailing-list archives.
+              Works with public GitHub projects, single issues, and mailing lists on
+              mail-archive.com or Mailman.
             </p>
             {state.failed?.at === "source" && (
               <Failure why={state.failed.why}>
@@ -161,7 +164,7 @@ export default function Check() {
           type="button"
           className="button plain"
           onClick={async () =>
-            finish(await loadExample(), "We invented this project and everybody in it.")
+            finish(await loadExample(), { note: "We invented this project and everybody in it." })
           }
         >
           Try the invented example

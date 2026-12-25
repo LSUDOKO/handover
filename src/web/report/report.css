@@ -80,6 +80,13 @@
   gap: 0.75rem;
 }
 
+.report-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
 .report-says .lead {
   max-width: 54ch;
 }

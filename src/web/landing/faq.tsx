@@ -10,7 +10,7 @@ const QUESTIONS = [
   {
     ask: "What do you keep about me and my project?",
     answer:
-      "Your browser does the reading and the scoring. A report is stored only if you choose to share it, and it is deleted after 30 days.",
+      "Your browser does the reading and the scoring. If there is a warning, up to 12 of the messages go to a language model to draft your replies, with account names taken out. A report is stored only if you share it, and only for 30 days.",
   },
   {
     ask: "What is the model, exactly?",

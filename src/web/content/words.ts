@@ -9,7 +9,7 @@ export const LEVEL: Record<Level, { name: string; title: string; says: string }>
   watch: {
     name: "Watch",
     title: "Worth a second look",
-    says: "More than one account is pressing, and the talk has turned to who runs the project. That can be ordinary. Read the messages before you answer.",
+    says: "More than one account is pressing, either about who runs the project or for one person's work. That can be ordinary. Read the messages before you answer.",
   },
   slow: {
     name: "Slow down",
