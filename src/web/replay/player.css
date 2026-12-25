@@ -1,0 +1,326 @@
+.stage {
+  --back: var(--white);
+  --ink: var(--black);
+  display: grid;
+  grid-template: auto auto 1fr auto / minmax(0, 1fr);
+  gap: clamp(1rem, 2.4svh, 2rem);
+  min-height: min(calc(100svh - var(--nav) - 0.5rem), 58rem);
+  padding: clamp(1.1rem, 2.6vw, 2.5rem);
+  border-radius: clamp(1.75rem, 3vw, 3rem);
+  background: var(--back);
+  color: var(--ink);
+  scroll-margin-top: var(--nav);
+  transition:
+    background-color 0.7s var(--out),
+    color 0.3s;
+}
+
+.stage.watch {
+  --back: var(--sky);
+}
+
+.stage.slow {
+  --back: var(--cobalt);
+  --ink: var(--white);
+}
+
+.stage-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  font-weight: 600;
+}
+
+.stage-level {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* What presses stands beside the month and takes its room. */
+.stage-month {
+  display: flex;
+  align-items: stretch;
+  gap: 1.5vw;
+  height: clamp(8rem, 13.5vw, 14.5rem);
+  overflow: clip;
+}
+
+.stage-month .display {
+  --w: calc(150% - 100% * var(--load));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: min(8.4vw, 9rem);
+  line-height: 0.8;
+  letter-spacing: 0.004em;
+  white-space: nowrap;
+  transition: font-stretch 0.9s var(--out);
+}
+
+.stage-year {
+  font-size: 0.42em;
+}
+
+.slabs {
+  display: flex;
+  flex: 1;
+  gap: clamp(2px, 0.35vw, 6px);
+  min-width: 0;
+}
+
+.slabs li {
+  display: flex;
+  flex: 0 1 clamp(3rem, 6vw, 5.5rem);
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  padding-block: 0.8rem;
+  border: 2px solid var(--black);
+  border-radius: 0.8rem;
+  background: var(--white);
+  color: var(--black);
+  overflow: hidden;
+}
+
+.slabs .asks {
+  background: var(--key);
+}
+
+.slabs span {
+  flex: 1;
+  min-height: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.1;
+  overflow: hidden;
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+}
+
+.stage-now {
+  align-self: center;
+  min-height: 13rem;
+}
+
+.stage .quote {
+  max-width: 58rem;
+}
+
+.stage .quote blockquote {
+  font-size: clamp(1.125rem, 1.7vw, 1.5rem);
+  line-height: 1.4;
+}
+
+.stage:not(.slow, .watch) .quote {
+  background: var(--ground);
+}
+
+.scene-plain {
+  max-width: 48ch;
+  font-size: 1.25rem;
+  line-height: 1.45;
+}
+
+.scene-turn {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.scene-turn .display {
+  --w: 62%;
+  max-width: 17ch;
+  font-size: clamp(2.5rem, 7vw, 6.5rem);
+}
+
+.scene-turn .lead {
+  max-width: 52ch;
+}
+
+.scene-key {
+  justify-self: start;
+  padding: 0.18em 0.3em 0.14em;
+  border: 3px solid var(--black);
+  border-radius: 0.2em;
+  background: var(--key);
+  color: var(--black);
+}
+
+.stage-controls {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.strip-chart {
+  width: calc(100% - 28px);
+  height: clamp(2.25rem, 6svh, 3.75rem);
+  margin-inline: 14px;
+}
+
+.stage input[type="range"] {
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  background: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.stage input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 4px;
+  background: var(--ink);
+}
+
+.stage input[type="range"]::-webkit-slider-thumb {
+  width: 28px;
+  height: 28px;
+  margin-top: -12px;
+  border: 3px solid var(--black);
+  border-radius: 50%;
+  background: var(--white);
+  appearance: none;
+}
+
+.stage input[type="range"]::-moz-range-track {
+  height: 4px;
+  border-radius: 4px;
+  background: var(--ink);
+}
+
+.stage input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border: 3px solid var(--black);
+  border-radius: 50%;
+  background: var(--white);
+}
+
+.stage input[type="range"]:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.stage input[type="range"]:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.stage input[type="range"]:focus-visible::-moz-range-thumb {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.stage-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.stage-play {
+  min-width: 8.5rem;
+}
+
+.stage-speed {
+  display: flex;
+  margin-left: auto;
+}
+
+.stage-speed label {
+  position: relative;
+  cursor: pointer;
+}
+
+.stage-speed input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.stage-speed span {
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 99rem;
+  font-weight: 600;
+}
+
+.stage-speed input:checked + span {
+  background: var(--ink);
+  color: var(--back);
+}
+
+.stage-speed input:focus-visible + span {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slabs li {
+    animation: lean 0.6s var(--out);
+  }
+
+  .stage-now > * {
+    animation: land 0.55s var(--out);
+  }
+
+  @keyframes lean {
+    from {
+      transform: translateX(120%) rotate(9deg);
+    }
+  }
+
+  @keyframes land {
+    from {
+      transform: translateY(1.5rem);
+      opacity: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage,
+  .stage-month .display {
+    transition: none;
+  }
+}
+
+@media (max-width: 48rem) {
+  .stage-month {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .stage-month .display {
+    --w: calc(105% - 55% * var(--load));
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: baseline;
+    gap: 0.2em;
+    font-size: 10.2vw;
+  }
+
+  .stage-year {
+    font-size: 0.5em;
+  }
+
+  .slabs {
+    flex: none;
+    height: 11.5rem;
+  }
+
+  .stage-now {
+    min-height: 15rem;
+    align-self: start;
+  }
+}

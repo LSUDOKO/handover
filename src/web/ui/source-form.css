@@ -1,0 +1,48 @@
+.source {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+.source label {
+  font-weight: 600;
+}
+
+.source-row {
+  display: flex;
+  gap: 0.375rem;
+  padding: 0.375rem;
+  border: 2px solid var(--black);
+  border-radius: 99rem;
+  background: var(--white);
+}
+
+.source-row:focus-within {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+.source-row input {
+  flex: 1;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 99rem;
+  background: none;
+  font-size: 1.125rem;
+}
+
+.source-row input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.source-error {
+  width: fit-content;
+  padding: 0.4rem 0.9rem;
+  border-radius: 1rem;
+  background: var(--black);
+  color: var(--white);
+  font-size: 0.9375rem;
+}

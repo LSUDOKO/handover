@@ -1,0 +1,57 @@
+.quote {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1.25rem 1.4rem 1rem;
+  border-radius: 1.5rem 1.5rem 1.5rem 0.35rem;
+  background: var(--white);
+  color: var(--black);
+  scroll-margin-top: var(--nav);
+}
+
+.quote figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  font-size: 0.9375rem;
+}
+
+.quote time {
+  color: var(--soft);
+}
+
+.quote blockquote {
+  max-width: 62ch;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.quote-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.5rem;
+  min-height: 2.75rem;
+  font-size: 0.9375rem;
+}
+
+.quote-foot ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+}
+
+.quote-foot li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+}
+
+.quote-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--cobalt);
+}

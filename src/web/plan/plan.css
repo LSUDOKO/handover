@@ -1,0 +1,226 @@
+.plan {
+  display: grid;
+  gap: 2rem;
+}
+
+.plan-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.plan-title {
+  font-size: clamp(2.75rem, 11.5vw, 11rem);
+}
+
+.plan-title span {
+  --w: 78%;
+  display: block;
+  font-stretch: var(--w);
+}
+
+.plan-title span + span {
+  --w: 128%;
+}
+
+.plan-head .lead {
+  max-width: 50ch;
+  margin-top: 1.5rem;
+}
+
+.plan-head img {
+  width: clamp(5rem, 17vw, 14rem);
+  transform: rotate(8deg);
+}
+
+.plan-about {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  padding: var(--card);
+  border-radius: 1.75rem;
+  background: var(--sky);
+}
+
+.plan-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.plan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.plan-days {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+}
+
+.plan-day {
+  display: grid;
+  gap: 1rem;
+  padding-block: 1.5rem;
+  border-top: 3px solid var(--black);
+}
+
+.plan-date {
+  display: grid;
+  gap: 0.4rem;
+  align-content: start;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.plan-date .display {
+  font-size: clamp(2.25rem, 4.6vw, 4rem);
+}
+
+.plan-day ul {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.step {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  padding: 1.25rem 1.5rem;
+  border-radius: 1.5rem;
+  background: var(--white);
+}
+
+.step.done {
+  background: var(--sky);
+}
+
+.step-tick {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 2.75rem;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.step-tick input {
+  flex: none;
+  display: grid;
+  place-content: center;
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+  border: 2.5px solid var(--black);
+  border-radius: 50%;
+  background: var(--white);
+  appearance: none;
+}
+
+.step-tick input::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.9rem;
+  margin-top: -0.2rem;
+  border: solid var(--white);
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.3s var(--out);
+}
+
+.step-tick input:checked {
+  background: var(--cobalt);
+  border-color: var(--cobalt);
+}
+
+.step-tick input:checked::after {
+  transform: rotate(45deg) scale(1);
+}
+
+.step > p {
+  max-width: 62ch;
+}
+
+.step .step-note {
+  font-size: 0.9375rem;
+}
+
+.step textarea {
+  min-height: 3rem;
+}
+
+.step-source {
+  font-size: 0.9375rem;
+}
+
+.step-source a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+}
+
+.plan-ours {
+  max-width: 70ch;
+}
+
+@media (min-width: 60rem) {
+  .plan-day {
+    grid-template-columns: 1fr 2.6fr;
+    gap: 2rem;
+  }
+
+  .plan-date {
+    position: sticky;
+    top: calc(var(--nav) + 0.5rem);
+    align-self: start;
+  }
+
+  .plan-day ul {
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  }
+}
+
+@media print {
+  .plan-actions,
+  .plan-head img,
+  .plan-bar {
+    display: none;
+  }
+
+  .plan-title {
+    font-size: 36pt;
+  }
+
+  .plan-day {
+    display: block;
+    padding-block: 0.5rem;
+  }
+
+  .plan-day,
+  .step {
+    break-inside: avoid;
+  }
+
+  .step,
+  .plan-about {
+    padding: 0.5rem 0;
+    background: none;
+  }
+}
+
+@media (max-width: 48rem) {
+  .plan-title {
+    font-size: 15vw;
+  }
+
+  .plan-head img {
+    display: none;
+  }
+}

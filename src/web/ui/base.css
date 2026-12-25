@@ -1,0 +1,251 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: var(--nav);
+}
+
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--black);
+  font: 400 1.0625rem / 1.55 var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 0.09em;
+}
+
+p a,
+li a {
+  color: var(--cobalt);
+}
+
+a:hover {
+  text-decoration-thickness: 0.16em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--black);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--white);
+}
+
+[tabindex="-1"]:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Anybody's width axis carries the idea of the site: pressure makes type narrow. */
+.display {
+  --w: 78%;
+  font-family: var(--display);
+  font-weight: 900;
+  font-stretch: var(--w);
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.title {
+  font-size: clamp(2.6rem, 6.6vw, 6.25rem);
+}
+
+.lead {
+  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+  line-height: 1.45;
+  max-width: 38ch;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: var(--edge);
+}
+
+.page {
+  padding-top: calc(var(--nav) + clamp(1.5rem, 4vw, 3.5rem));
+  padding-bottom: var(--gap-section);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.55rem 1.4rem;
+  border: 2px solid var(--black);
+  border-radius: 99rem;
+  background: var(--black);
+  color: var(--white);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform 0.35s var(--out),
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.button:hover {
+  background: var(--cobalt);
+  border-color: var(--cobalt);
+}
+
+.button:active {
+  transform: scale(0.96);
+}
+
+.button.plain {
+  background: var(--white);
+  color: var(--black);
+}
+
+.button.plain:hover {
+  background: var(--sky);
+  border-color: var(--black);
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.text-button {
+  min-height: 2.75rem;
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.field label,
+.label {
+  font-weight: 600;
+}
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.7rem 1rem;
+  border: 2px solid var(--black);
+  border-radius: 1rem;
+  background: var(--white);
+}
+
+.field textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+::placeholder {
+  color: #5a617d;
+  opacity: 1;
+}
+
+.hint {
+  color: var(--soft);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.5em 1em 0.55em;
+  border-radius: 99rem;
+  background: var(--black);
+  color: var(--white);
+  font: 500 clamp(0.8125rem, 1.15vw, 1.0625rem) / 1.1 var(--text);
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+@media print {
+  .nav,
+  .footer,
+  .curtain {
+    display: none !important;
+  }
+}

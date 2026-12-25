@@ -2,6 +2,10 @@
 
 **Handover tells volunteer maintainers when several accounts are pressing them to give away control of their project.** It shows the messages, explains the pattern, and helps the maintainer slow down.
 
+**Live: https://handover.adoranto737.workers.dev** No account needed. Start with [the story of XZ Utils](https://handover.adoranto737.workers.dev/replay), or [check a project](https://handover.adoranto737.workers.dev/check).
+
+[![Handover: slow down before you hand over the keys](public/og.jpg)](https://handover.adoranto737.workers.dev)
+
 In 2022, accounts nobody knew pressed the tired volunteer behind XZ Utils to share control. He did. The person he let in planted a backdoor, and it was found by luck on 29 March 2024. The pressing had been done in public, one message at a time.
 
 Tools that check code do not look at this. Each message is only a little rude. The pattern shows when you read all of them together, and a tired volunteer has no time to do that.

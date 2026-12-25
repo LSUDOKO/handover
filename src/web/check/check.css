@@ -1,0 +1,170 @@
+.check {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.check > .lead {
+  max-width: 52ch;
+}
+
+.check-ways {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.check-card {
+  padding: clamp(1.25rem, 2.6vw, 2.5rem);
+  border-radius: clamp(1.5rem, 2.4vw, 2.25rem);
+}
+
+.source-card {
+  background: var(--sky);
+}
+
+.source-card .source > label {
+  font-size: 1.375rem;
+}
+
+.paste-card {
+  background: var(--white);
+}
+
+.check-settings {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2.25rem;
+}
+
+.check-settings summary {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.check-failure {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-radius: 1.25rem;
+  background: var(--black);
+  color: var(--white);
+  overflow-wrap: anywhere;
+}
+
+.paste {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.paste.over {
+  outline: 3px dashed var(--cobalt);
+  outline-offset: 0.75rem;
+}
+
+.paste label {
+  font-size: 1.375rem;
+}
+
+.paste-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.check-example {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.check-example .lead {
+  max-width: 42ch;
+}
+
+.check-example a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+}
+
+.check-again {
+  margin-top: 3rem;
+  text-align: center;
+}
+
+.reading-now {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 1.5rem;
+  min-height: 100svh;
+}
+
+.reading-now .title {
+  --w: 130%;
+  font-size: clamp(2rem, 6.6vw, 6.25rem);
+}
+
+.reading-what {
+  max-width: 100%;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.reading-road {
+  --size: clamp(7rem, 16vw, 14rem);
+  width: 100%;
+  overflow: clip;
+}
+
+/* As wide as the road without the animal, so that 100% is the far end. */
+.reading-walk {
+  width: calc(100% - var(--size));
+  transition: transform 1.2s var(--out);
+}
+
+.reading-walk img {
+  width: var(--size);
+}
+
+.reading-road progress {
+  display: block;
+  width: 100%;
+  height: 0.75rem;
+  border: 0;
+  border-radius: 99rem;
+  background: var(--sky);
+  overflow: hidden;
+  appearance: none;
+}
+
+.reading-road progress::-webkit-progress-bar {
+  background: var(--sky);
+}
+
+.reading-road progress::-webkit-progress-value {
+  background: var(--cobalt);
+}
+
+.reading-road progress::-moz-progress-bar {
+  background: var(--cobalt);
+}
+
+.reading-step {
+  font-size: 1.25rem;
+}
+
+@media (min-width: 60rem) {
+  .check-ways {
+    grid-template-columns: 1.2fr 1fr;
+  }
+}

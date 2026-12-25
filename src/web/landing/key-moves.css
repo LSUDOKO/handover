@@ -1,0 +1,56 @@
+.key-moves {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+  padding-top: var(--gap-section);
+  overflow-x: clip;
+}
+
+.key-moves .title {
+  max-width: 15ch;
+}
+
+.key-moves .lead {
+  max-width: 50ch;
+  margin-block: 1.5rem;
+}
+
+.key-moves-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.lines {
+  --thick: clamp(1.1rem, 2.6vw, 2.25rem);
+  position: relative;
+  height: clamp(11rem, 25vw, 21rem);
+}
+
+.lines span {
+  position: absolute;
+  height: var(--thick);
+  border-radius: 99rem;
+}
+
+.lines .early {
+  top: 22%;
+  left: 0;
+  width: 62%;
+  background: var(--sky);
+}
+
+.lines .late {
+  top: 72%;
+  right: 0;
+  width: 40%;
+  background: var(--cobalt);
+}
+
+.lines img {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  width: clamp(9rem, 21vw, 18rem);
+  transform: rotate(90deg);
+}

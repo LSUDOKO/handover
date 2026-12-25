@@ -1,0 +1,215 @@
+.report {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap-section);
+}
+
+.report > * {
+  min-width: 0;
+}
+
+.report section > .title {
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.report section > .title:has(+ .lead) {
+  margin-bottom: 1rem;
+}
+
+.report section > .lead {
+  max-width: 48ch;
+  margin-bottom: 1.75rem;
+}
+
+.report-head {
+  position: relative;
+  display: grid;
+  gap: clamp(1.25rem, 2.5vw, 2.25rem);
+  padding: clamp(1.5rem, 4vw, 4rem);
+  border-radius: clamp(1.75rem, 3vw, 3rem);
+  overflow: clip;
+}
+
+.report-head.quiet {
+  background: var(--white);
+  box-shadow: inset 0 0 0 3px var(--sky);
+}
+
+.report-head.watch {
+  background: var(--sky);
+}
+
+.report-head.slow {
+  background: var(--cobalt);
+  color: var(--white);
+}
+
+.report-note {
+  justify-self: start;
+  padding: 0.5rem 1.1rem;
+  border-radius: 99rem;
+  background: var(--black);
+  color: var(--white);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.report-name {
+  font-size: 1.25rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.report-title {
+  font-size: clamp(3.75rem, 14vw, 13rem);
+  line-height: 0.84;
+  letter-spacing: 0.002em;
+}
+
+.slow .report-title {
+  font-size: min(12.8vw, 11.6rem);
+  white-space: nowrap;
+}
+
+.quiet .report-title {
+  font-size: clamp(2.75rem, 10.5vw, 10rem);
+  font-weight: 650;
+}
+
+.watch .report-title {
+  font-size: clamp(3rem, 10vw, 9rem);
+  font-weight: 800;
+}
+
+.report-says {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.report-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.report-says .lead {
+  max-width: 54ch;
+}
+
+.report-tortoise {
+  position: absolute;
+  right: 4%;
+  bottom: 9rem;
+  width: min(30%, 24rem);
+}
+
+.report-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem clamp(1.5rem, 5vw, 5rem);
+}
+
+.report-facts dt {
+  font-size: 0.9375rem;
+}
+
+.report-facts dd {
+  font-size: clamp(1.25rem, 2.2vw, 1.875rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.report-unread {
+  max-width: 62ch;
+}
+
+.gain {
+  display: grid;
+}
+
+.gain ul {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.gain li {
+  display: grid;
+  gap: 0.25rem 2rem;
+  align-items: baseline;
+  padding: 1.25rem 1.5rem;
+  border-radius: 1.5rem;
+  background: var(--white);
+}
+
+.gain li strong {
+  font-size: 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+.gain-ask {
+  display: grid;
+  gap: 1rem 3rem;
+  margin-top: 1.5rem;
+  font-size: 1.125rem;
+}
+
+.gain-ask p {
+  max-width: 48ch;
+}
+
+.report-next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(1.5rem, 4vw, 4rem);
+  border-radius: clamp(1.75rem, 3vw, 3rem);
+  background: var(--sky);
+}
+
+.report-next .title {
+  max-width: 14ch;
+  font-size: clamp(2.25rem, 5vw, 4.75rem);
+}
+
+.report-next .lead {
+  margin-block: 1.25rem 1.75rem;
+}
+
+.report-next img {
+  width: clamp(6rem, 18vw, 15rem);
+  transform: rotate(7deg);
+}
+
+@media (min-width: 48rem) {
+  .gain li {
+    grid-template-columns: 1fr 1.6fr;
+  }
+
+  .gain-ask {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 48rem) {
+  .slow .report-title {
+    font-size: 22vw;
+    white-space: normal;
+  }
+
+  .report-tortoise {
+    position: static;
+    width: 62%;
+  }
+
+  .report-next img {
+    display: none;
+  }
+}
+
+.shared-failed {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+}
