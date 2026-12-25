@@ -16,16 +16,21 @@ export function Hero() {
   const [, go] = useLocation();
 
   useMotion(root, () => {
-    const at = gsap.utils.selector(root);
+    const at = (selector: string) => gsap.utils.toArray<HTMLElement>(selector, root.current);
     const word = at(".hero-wide")[0] as HTMLElement;
     const head = at(".hero-head")[0] as HTMLElement;
     const pushers = at(".pusher");
-    const tags = at(".hero-tags .tag") as HTMLElement[];
+    const tags = at(".hero-tags .tag");
     const calm = getComputedStyle(word).getPropertyValue("--w").trim();
     const wide = Number.parseFloat(calm);
     const story = gsap.timeline({ delay: 0.15 });
 
-    const walk = (walker: Element | undefined, start: number, duration: number, from: string) => {
+    const walk = (
+      walker: HTMLElement | undefined,
+      start: number,
+      duration: number,
+      from: string,
+    ) => {
       if (!walker) return;
       const steps = function (this: gsap.core.Tween) {
         walker.classList.toggle("stepping", Math.floor(this.time() / 0.16) % 2 === 1);

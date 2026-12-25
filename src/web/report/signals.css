@@ -1,0 +1,79 @@
+.signals {
+  display: grid;
+  gap: clamp(3rem, 6vw, 5rem);
+}
+
+.signal {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.signal-words {
+  display: grid;
+  gap: 0.85rem;
+  align-content: start;
+}
+
+.signal h3 {
+  --w: 66%;
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+}
+
+.signal-words p {
+  max-width: 40ch;
+}
+
+.signal-innocent {
+  padding-left: 1rem;
+  border-left: 3px solid var(--cobalt);
+}
+
+.signal-evidence {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  justify-items: start;
+}
+
+.signal-evidence .quote {
+  width: 100%;
+}
+
+.signal-again {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.signal-again ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.signal-again button {
+  min-height: 2.75rem;
+  padding: 0.35rem 1.1rem;
+  border: 0;
+  border-radius: 99rem;
+  background: var(--sky);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.signal-again button:hover {
+  background: var(--white);
+}
+
+@media (min-width: 60rem) {
+  .signal {
+    grid-template-columns: 1fr 1.35fr;
+    gap: 3rem;
+  }
+
+  .signal-words {
+    position: sticky;
+    top: calc(var(--nav) + 1rem);
+    align-self: start;
+  }
+}
