@@ -211,7 +211,7 @@ export default function ProofPage() {
             One case cannot show how often it would work.
           </Limit>
           <Limit title="We knew the story">
-            The rules were written by people who had read about XZ. That makes the XZ result look
+            The rules were written after XZ, with its story in mind. That makes the XZ result look
             better than it would on a case nobody has seen.
           </Limit>
           <Limit title="No person checked the labels">

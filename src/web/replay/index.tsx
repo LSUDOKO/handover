@@ -71,8 +71,8 @@ function Alert() {
       </h2>
       <p className="lead">
         On {longDate(fromIso(model.xz.watch))}, Handover reaches watch, the lower of its two alert
-        levels. It means: more than one account is pressing, so read before you answer. It never
-        reaches slow down in this story.
+        levels. Several accounts pressed at once, and one of them asked for a change of control. It
+        never reaches slow down in this story.
       </p>
       <dl>
         <div className="replay-keys">

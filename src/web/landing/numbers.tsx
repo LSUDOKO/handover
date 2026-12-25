@@ -20,14 +20,17 @@ export function Numbers() {
         </div>
         <div>
           <dt>
-            times it said slow down on {ordinary.projects} ordinary projects, in{" "}
-            {number(ordinary.messages)} messages
+            alerts of either level on {ordinary.projects} ordinary projects, in{" "}
+            {number(ordinary.messages)} messages. It said slow down {model.slow.times} times.
           </dt>
-          <dd className="display">{model.slow.times}</dd>
+          <dd className="display">{model.any.times}</dd>
         </div>
         <div>
-          <dt>times a plain list of keywords said slow down on the same projects</dt>
-          <dd className="display">{keywords.slow.times}</dd>
+          <dt>
+            alerts from a plain list of keywords on the same projects. It said slow down{" "}
+            {keywords.slow.times} times.
+          </dt>
+          <dd className="display">{keywords.any.times}</dd>
         </div>
       </dl>
       <p>

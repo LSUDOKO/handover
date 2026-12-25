@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 import { expect, openExample, serveNpm, test } from "./fixtures";
@@ -25,15 +26,10 @@ async function settle(page: Page) {
   await page.waitForTimeout(4500);
 }
 
-const POLICY = [
-  "default-src 'self'",
-  "script-src 'self'",
-  "style-src 'self'",
-  "img-src 'self'",
-  "connect-src 'self' https://api.github.com https://registry.npmjs.org",
-  "base-uri 'none'",
-  "object-src 'none'",
-].join("; ");
+/** The policy that the deployed site sends. The preview server does not send it. */
+const POLICY =
+  readFileSync("public/_headers", "utf8").match(/Content-Security-Policy: (.+)/)?.[1] ?? "";
+expect(POLICY).toContain("script-src 'self'");
 
 for (const [name, visit] of Object.entries(PAGES)) {
   test(`${name}: no serious accessibility problem, no sideways scroll, no errors`, async ({
