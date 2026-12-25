@@ -104,6 +104,13 @@
   width: min(30%, 24rem);
 }
 
+/* The tortoise walks on the right, so the words keep to the left. */
+@media (min-width: 48.01rem) {
+  .quiet > :is(.report-says, .report-facts, .report-unread) {
+    max-width: 62%;
+  }
+}
+
 .report-facts {
   display: flex;
   flex-wrap: wrap;

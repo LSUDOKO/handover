@@ -126,4 +126,8 @@ test("a quiet conversation gets a good answer", async ({ page }) => {
   await page.getByRole("button", { name: "Read this text" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("All quiet");
   await expect(page.getByRole("link", { name: "Make a handover plan" })).toBeVisible();
+  // The tortoise may not walk over the dates.
+  const box = async (name: string) => (await page.locator(name).last().boundingBox())!;
+  const [date, tortoise] = [await box(".report-facts div"), await box(".report-tortoise")];
+  expect(date.x + date.width).toBeLessThanOrEqual(tortoise.x);
 });
