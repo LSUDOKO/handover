@@ -1,36 +1,89 @@
-import example from "../../../data/example.json";
 import { model } from "../../engine/model";
 import { read } from "../../engine/read";
-import type { Conversation } from "../../engine/types";
+import { type Help, summary, templates } from "../../engine/replies";
+import { checkedReport, shareable } from "../../engine/report";
+import { ownWords } from "../../engine/text";
+import type { Reading } from "../../engine/types";
+import { parse, SourceError, scan } from "../../sources";
 import type { Backend } from "./contract";
 
-/** Answers with the invented example until the real sources are connected. */
-export const backend: Backend = {
-  async scan(_source, options) {
-    for (const [i, step] of [
-      "Reading issues",
-      "Reading comments",
-      "Looking for patterns",
-    ].entries()) {
-      options?.onProgress?.({ step, done: i / 3 });
-      await new Promise((resolve) => setTimeout(resolve, 500));
+async function answer(response: Response): Promise<unknown> {
+  if (response.ok) return response.json();
+  const body = (await response.json().catch(() => undefined)) as { error?: string } | undefined;
+  throw new SourceError(body?.error ?? "Something went wrong. Please try again.");
+}
+
+const post = (path: string, body: unknown) =>
+  fetch(path, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(body),
+  });
+
+/** Names stay in the browser: the model sees "Account A", "Account B" and "Maintainer". */
+export function withoutNames(reading: Reading) {
+  const used = new Set(reading.peak.signals.flatMap((s) => s.evidence));
+  const messages = reading.messages.filter((m) => used.has(m.id)).slice(-12);
+  const alias = new Map<string, string>();
+  const names = [
+    ...messages.map((m) => m.author),
+    ...reading.beneficiaries.map((b) => b.name),
+    ...reading.messages.filter((m) => m.keeper).map((m) => m.author),
+  ];
+  const keepers = new Set(reading.messages.filter((m) => m.keeper).map((m) => m.author));
+  for (const name of names) {
+    if (!alias.has(name)) {
+      const letter = String.fromCharCode(65 + (alias.size % 26));
+      alias.set(name, keepers.has(name) ? "Maintainer" : `Account ${letter}`);
     }
-    return example as Conversation;
+  }
+  const byLength = [...alias].sort((a, b) => b[0].length - a[0].length);
+  const hide = (text: string) =>
+    byLength.reduce((t, [name, as]) => (name.length < 3 ? t : t.replaceAll(name, as)), text);
+  return messages.map((m) => ({
+    from: alias.get(m.author) as string,
+    date: new Date(m.at).toISOString().slice(0, 10),
+    text: hide(ownWords(m.body)).slice(0, 700) || "(no text)",
+  }));
+}
+
+export const backend: Backend = {
+  async scan(source, options) {
+    try {
+      return await scan(source, {
+        ...options,
+        archive: (url, signal) =>
+          fetch(`/api/archive?url=${encodeURIComponent(url)}`, { signal: signal ?? null }),
+      });
+    } catch (error) {
+      if (error instanceof SourceError || (error as Error)?.name === "AbortError") throw error;
+      throw new SourceError("The connection failed. Please check it and try again.");
+    }
   },
-  parse: () => example as Conversation,
+  parse: (text, options) => parse(text, options?.keepers),
   read: (conversation) => read(conversation, model),
-  help: async () => ({
-    summary:
-      "Three accounts have asked for a decision about who runs the project within two weeks.",
-    by: "template",
-    replies: [
-      {
-        kind: "wait",
-        title: "Take time",
-        text: "Thank you for writing. I am not going to decide who maintains this project in a thread. I will come back to it in two weeks.",
-      },
-    ],
-  }),
-  share: async () => "example",
-  open: async () => read(example as Conversation, model),
+  async help(reading) {
+    const fallback = templates(reading);
+    if (reading.peak.level === "quiet") return fallback;
+    try {
+      const response = await post("/api/help", {
+        project: reading.name.slice(0, 200),
+        level: reading.peak.level,
+        facts: summary(reading),
+        messages: withoutNames(reading),
+      });
+      return response.status === 200 ? ((await response.json()) as Help) : fallback;
+    } catch {
+      return fallback;
+    }
+  },
+  async share(reading) {
+    return ((await answer(await post("/api/reports", shareable(reading)))) as { id: string }).id;
+  },
+  async open(id) {
+    if (!/^[0-9a-f]{32}$/.test(id)) throw new SourceError("This is not the address of a report.");
+    const report = checkedReport(await answer(await fetch(`/api/reports/${id}`)));
+    if (!report) throw new SourceError("This report could not be read.");
+    return report;
+  },
 };
