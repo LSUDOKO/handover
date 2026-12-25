@@ -1,34 +1,35 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import type { Conversation, Reading } from "../../engine/types";
-import { loadExample } from "../content/example";
-import { count, DAY, fromIso, longDate, shortDate } from "../content/format";
+import { count, fromIso, longDate, shortDate } from "../content/format";
+import { PROOF } from "../content/proof";
 import { STORY } from "../content/story";
 import { LEVEL } from "../content/words";
 import { backend } from "../lib/backend";
 import { levelChanges, pressing } from "../report/derive";
 import { Quote } from "../report/quote";
 import { usePage } from "../ui/page";
-import { Value } from "../ui/value";
 import { loadStory } from "./frames";
 import { Player } from "./player";
 import "./replay.css";
 
 export default function Replay() {
   usePage("The XZ story, month by month | Handover");
-  const [story, setStory] = useState<{ conversation: Conversation; real: boolean }>();
+  const [story, setStory] = useState<Conversation | "missing">();
   useEffect(() => {
     let current = true;
-    (async () => {
-      const xz = await loadStory();
-      const conversation = xz ?? (await loadExample());
-      if (current) setStory({ conversation, real: xz !== undefined });
-    })();
+    loadStory().then(
+      (found) => current && setStory(found),
+      () => current && setStory("missing"),
+    );
     return () => {
       current = false;
     };
   }, []);
-  const reading = useMemo(() => story && backend.read(story.conversation), [story]);
+  const reading = useMemo(
+    () => (story && story !== "missing" ? backend.read(story) : undefined),
+    [story],
+  );
 
   return (
     <div className="page replay">
@@ -42,66 +43,56 @@ export default function Replay() {
           page is about the pressure, not about him.
         </p>
       </header>
-      {story && reading ? (
+      {reading ? (
         <>
           <div className="replay-stage">
-            {!story.real && (
-              <p className="replay-note">
-                The XZ messages are not on this site yet. Until they are, the replay shows Paper
-                Kite, a project we invented.
-              </p>
-            )}
-            <Player reading={reading} real={story.real} />
+            <Player reading={reading} />
           </div>
-          {story.real && <Time reading={reading} />}
+          <Alert />
           <Written reading={reading} />
         </>
       ) : (
         <div className="replay-stage replay-loading" role="status">
-          Fetching the messages
+          {story === "missing"
+            ? "The messages did not arrive. Please load this page again."
+            : "Fetching the messages"}
         </div>
       )}
     </div>
   );
 }
 
-/** What a warning would have been worth, counted from the first "slow down". */
-function Time({ reading }: { reading: Reading }) {
-  const changes = levelChanges(reading.moments);
-  const watch = changes.find((change) => change.level !== "quiet")?.at;
-  const slow = changes.find((change) => change.level === "slow")?.at;
-  const days = (date: string | null) =>
-    slow === undefined || date === null ? null : Math.round((fromIso(date) - slow) / DAY);
-  if (slow === undefined) return null;
+function Alert() {
+  const { model, xz } = PROOF;
   return (
-    <section className="wrap replay-time" aria-labelledby="time">
-      <h2 id="time" className="display title">
-        Time to think
+    <section className="wrap replay-time" aria-labelledby="alert">
+      <h2 id="alert" className="display title">
+        It said watch
       </h2>
       <p className="lead">
-        {watch !== undefined &&
-          watch < slow &&
-          `The first sign to watch came on ${longDate(watch)}. `}
-        On {longDate(slow)}, Handover would have said slow down. It used only what had been written
-        by that day.
+        On {longDate(fromIso(model.xz.watch))}, Handover reaches watch, the lower of its two alert
+        levels. It means: more than one account is pressing, so read before you answer. It never
+        reaches slow down in this story.
       </p>
       <dl>
         <div className="replay-keys">
-          <dt>days later, the new co-maintainer had control</dt>
-          <dd className="display">
-            <Value of={days(STORY.keys)} />
-          </dd>
+          <dt>
+            days later come{" "}
+            <a href={STORY.keysSource} target="_blank" rel="noopener noreferrer">
+              the first commits the new co-maintainer merged directly
+            </a>
+          </dt>
+          <dd className="display">{xz.daysBeforeKeys}</dd>
         </div>
         <div>
-          <dt>days later, the backdoor was reported, on {longDate(fromIso(STORY.disclosure))}</dt>
-          <dd className="display">
-            <Value of={days(STORY.disclosure)} />
-          </dd>
+          <dt>days later the backdoor is reported, on {longDate(fromIso(STORY.disclosure))}</dt>
+          <dd className="display">{xz.daysBeforeDisclosure}</dd>
         </div>
       </dl>
       <p className="replay-care">
-        We know how this story ends, and he could not. A warning would not have told him who was
-        lying. It would have told him that he was allowed to wait.
+        We know how this story ends, and he could not. Nobody can say what an alert would have
+        changed. It could only have shown him the pressing in one place, and that waiting was
+        allowed.
       </p>
     </section>
   );
@@ -117,8 +108,9 @@ function Written({ reading }: { reading: Reading }) {
         Read it yourself
       </h2>
       <p className="lead">
-        All {count(messages.length, "message")} that press, out of {reading.messageCount}, with
-        links to the originals where we have them.
+        These {count(messages.length, "message")} out of {reading.messageCount} were marked as
+        pressing. Not every mark is right: the two from 2021 are friendly notes from a regular
+        contributor. The first alert came only when several new accounts pressed at once.
       </p>
       {changes.length > 0 && (
         <ul className="replay-changes">

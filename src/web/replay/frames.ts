@@ -12,7 +12,7 @@ export type Frame =
 const WINDOW = 90 * DAY;
 
 /** Messages, changes of level and silent months, in the order they happened. */
-export function toFrames(reading: Reading, real: boolean): Frame[] {
+export function toFrames(reading: Reading): Frame[] {
   const seen = new Set<string>();
   const frames: Frame[] = [
     ...reading.messages.map((message) => ({ kind: "message" as const, at: message.at, message })),
@@ -21,11 +21,9 @@ export function toFrames(reading: Reading, real: boolean): Frame[] {
       seen.add(change.level);
       return { kind: "level" as const, at: change.at, change, first };
     }),
+    { kind: "keys", at: fromIso(STORY.keys) },
+    { kind: "found", at: fromIso(STORY.disclosure) },
   ];
-  if (real) {
-    if (STORY.keys) frames.push({ kind: "keys", at: fromIso(STORY.keys) });
-    frames.push({ kind: "found", at: fromIso(STORY.disclosure) });
-  }
   const month = (at: number) => new Date(at).toISOString().slice(0, 7);
   const busy = new Set(frames.map((frame) => month(frame.at)));
   const last = Math.max(...frames.map((frame) => frame.at));
@@ -45,10 +43,10 @@ export const weight = (reading: Reading, at: number): ReadMessage[] =>
 
 /** How long a frame stays at normal speed, in milliseconds. */
 export function stay(frame: Frame): number {
-  if (frame.kind === "month") return 500;
+  if (frame.kind === "month") return 450;
   if (frame.kind === "message") {
     const { presses, body } = frame.message;
-    return presses.length > 0 ? 2200 + Math.min(body.length * 9, 3800) : 800;
+    return presses.length > 0 ? 2200 + Math.min(body.length * 9, 3800) : 450;
   }
   return frame.kind === "level" && !frame.first ? 2200 : 5000;
 }
@@ -68,7 +66,7 @@ export function tell(frame: Frame): string {
     case "level":
       return `${date}, the level is now ${{ quiet: "quiet", watch: "watch", slow: "slow down" }[frame.change.level]}`;
     case "keys":
-      return `${date}, the keys changed hands`;
+      return `${date}, the new co-maintainer merges directly for the first time`;
     case "found":
       return `${date}, the backdoor was reported`;
   }
@@ -95,12 +93,9 @@ function isConversation(value: unknown): value is Conversation {
   );
 }
 
-/** The XZ messages, or nothing while the file is missing: the server then sends the page itself. */
-export async function loadStory(): Promise<Conversation | undefined> {
-  try {
-    const story: unknown = await (await fetch("/replay/xz.json")).json();
-    return isConversation(story) ? story : undefined;
-  } catch {
-    return undefined;
-  }
+/** The public XZ messages from April 2021 to March 2024. */
+export async function loadStory(): Promise<Conversation> {
+  const story: unknown = await (await fetch("/replay/xz.json")).json();
+  if (!isConversation(story)) throw new Error("This is not a conversation.");
+  return story;
 }

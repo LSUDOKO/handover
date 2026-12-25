@@ -15,17 +15,17 @@ const QUESTIONS = [
   {
     ask: "What is the model, exactly?",
     answer:
-      "A small text classifier that we trained on public messages, with one score for each of the four presses. The warning itself comes from plain rules that you can read in the source.",
+      "A small text classifier with one score for each of the four presses. It learned from public messages that two AI annotators, Codex and Claude, had labelled with a written rubric. The alert itself comes from plain rules that you can read in the source.",
   },
   {
-    ask: "It warned me. Now what?",
+    ask: "It told me to slow down. Now what?",
     answer:
       "Nothing has to happen today. Read the messages, send the calm reply, and talk to somebody you trust. If you do want help with the project, use the handover plan.",
   },
   {
     ask: "Can it be wrong?",
     answer:
-      "Yes, in both directions. A project with many impatient users can look like a campaign, and a careful campaign can stay out of sight. That is why it shows its evidence.",
+      "Yes, in both directions. It marks harmless messages, and it misses some that press. A project with many impatient users can look like a campaign, and a careful campaign can stay out of sight. That is why it shows its evidence.",
   },
   {
     ask: "Does it work in my language?",

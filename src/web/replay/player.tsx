@@ -7,7 +7,7 @@ import {
   useState,
 } from "react";
 import type { Level, Reading } from "../../engine/types";
-import { count, DAY, fromIso, longDate, monthName, span } from "../content/format";
+import { count, DAY, longDate, monthName, span } from "../content/format";
 import { STORY } from "../content/story";
 import { LEVEL } from "../content/words";
 import { Quote } from "../report/quote";
@@ -18,10 +18,10 @@ import "./player.css";
 
 const SPEEDS = [1, 2, 4];
 
-export function Player({ reading, real }: { reading: Reading; real: boolean }) {
-  const frames = useMemo(() => toFrames(reading, real), [reading, real]);
+export function Player({ reading }: { reading: Reading }) {
+  const frames = useMemo(() => toFrames(reading), [reading]);
   const most = useMemo(
-    () => Math.max(6, ...frames.map((frame) => weight(reading, frame.at).length)),
+    () => Math.max(4, ...frames.map((frame) => weight(reading, frame.at).length)),
     [frames, reading],
   );
   const [index, setIndex] = useState(0);
@@ -192,36 +192,40 @@ function Scene({ frame, frames }: { frame: Frame; frames: Frame[] }) {
   if (frame.kind === "month")
     return <p className="scene-plain">Nothing new this month in the messages we have.</p>;
 
-  const warned = frames.find((f) => f.kind === "level" && f.change.level === "slow")?.at;
-  const since = warned === undefined ? undefined : Math.round((frame.at - warned) / DAY);
   if (frame.kind === "level") {
     const { change, first } = frame;
+    const { name, title } = LEVEL[change.level];
     return (
       <div className="scene-turn" key={frame.at}>
-        <p className="display">
-          {first
-            ? `Here it would have said ${LEVEL[change.level].name}`
-            : LEVEL[change.level].title}
-        </p>
+        <p className="display">{first ? `Here Handover reaches ${name}` : title}</p>
         <p className="lead">
-          {longDate(frame.at)}. {change.why}
+          {longDate(frame.at)}. {change.level === "watch" && "The lower of its two alert levels. "}
+          {change.why}
         </p>
       </div>
     );
   }
+  const alert = frames.find((f) => f.kind === "level" && f.first)?.at;
+  const since = alert === undefined ? 0 : (frame.at - alert) / DAY;
   return (
     <div className="scene-turn" key={frame.kind}>
       <p className={frame.kind === "keys" ? "display scene-key" : "display"}>
-        {frame.kind === "keys" ? "The keys change hands" : "The backdoor is found"}
+        {frame.kind === "keys" ? "The keys move" : "The backdoor is found"}
       </p>
       <p className="lead">
         {longDate(frame.at)}.{" "}
-        {since !== undefined &&
-          since > 0 &&
-          `That is ${span(since)} after the first moment to slow down.`}{" "}
-        {frame.kind === "found" &&
-          STORY.keys &&
-          `The new co-maintainer had held the keys for ${span((frame.at - fromIso(STORY.keys)) / DAY)}.`}
+        {frame.kind === "keys" ? (
+          <>
+            These are{" "}
+            <a href={STORY.keysSource} target="_blank" rel="noopener noreferrer">
+              the first commits the new co-maintainer merged directly
+            </a>
+            .
+          </>
+        ) : (
+          "It is reported in public."
+        )}{" "}
+        {since > 0 && `Handover had reached its first alert ${span(since)} before.`}
       </p>
     </div>
   );

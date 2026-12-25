@@ -23,10 +23,10 @@ const STORY = {
   ],
 };
 
-test("without the XZ file the replay says that its story is invented", async ({ page }) => {
+test("the replay says when the messages do not arrive", async ({ page }) => {
+  await page.route("**/replay/xz.json", (route) => route.fulfill({ status: 404, body: "" }));
   await page.goto("/replay");
-  await expect(page.getByText("a project we invented")).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Time to think" })).toHaveCount(0);
+  await expect(page.getByText("The messages did not arrive.")).toBeVisible();
 });
 
 test("the replay plays, pauses, steps and scrubs", async ({ page }) => {
@@ -48,16 +48,13 @@ test("the replay plays, pauses, steps and scrubs", async ({ page }) => {
   await page.keyboard.press("Home");
   await expect(place).toHaveValue("0");
 
-  await page.getByText("4x").click();
-  await page.keyboard.press("Tab");
+  await page.getByRole("radio", { name: "4x" }).check();
   await page.getByRole("button", { name: "Play", exact: true }).click();
   await expect(place).not.toHaveValue("0");
   await page.getByRole("button", { name: "Pause" }).click();
   const stopped = await place.inputValue();
   await page.waitForTimeout(1500);
   await expect(place).toHaveValue(stopped);
-
-  await expect(page.getByRole("heading", { name: "Time to think" })).toBeVisible();
 });
 
 test("the month gets narrow under pressure", async ({ page }) => {

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useLocation, useSearch } from "wouter";
 import type { KeyHistory } from "../../engine/keys";
 import { count, fromIso, longDate, number } from "../content/format";
+import { PUBLISHERS } from "../content/proof";
 import { EVENT_STREAM } from "../content/story";
 import { backend } from "../lib/backend";
 import { Art } from "../ui/art";
@@ -80,8 +81,10 @@ export default function Keys() {
       </div>
 
       <p className="keys-care">
-        <strong>A new publisher is not a warning.</strong> Most are ordinary helpers who earned it.
-        This page shows when it happened. You know the people.
+        <strong>A new publisher is not a warning.</strong> Most are ordinary helpers. We read the
+        history of {PUBLISHERS.packages} popular packages: {PUBLISHERS.newPublishers} new accounts
+        began to publish there, and {PUBLISHERS.worthALook} of those days came after a year of
+        silence. This page shows when it happened. You know the people.
       </p>
 
       <div aria-live="polite" className="keys-state">

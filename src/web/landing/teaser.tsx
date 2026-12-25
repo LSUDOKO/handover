@@ -27,7 +27,7 @@ export function Teaser() {
         <div className="teaser-side">
           <p className="lead">
             Read the XZ messages in the order they came. See the pressure build month by month, and
-            the day a warning would have been there.
+            which messages Handover marked.
           </p>
           <Link href="/replay" className="button plain">
             Watch the XZ story

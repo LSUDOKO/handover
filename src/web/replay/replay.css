@@ -27,17 +27,6 @@
   font-weight: 600;
 }
 
-.replay-note {
-  max-width: 88ch;
-  margin: 0 auto 1rem;
-  padding: 0.8rem 1.4rem;
-  border-radius: 1.4rem;
-  background: var(--black);
-  color: var(--white);
-  font-weight: 600;
-  text-align: center;
-}
-
 .replay-time,
 .replay-written {
   display: grid;
@@ -75,6 +64,10 @@
   max-width: 30ch;
   font-size: 1.1875rem;
   line-height: 1.35;
+}
+
+.replay-time dt a {
+  color: var(--black);
 }
 
 .replay-time dd {
