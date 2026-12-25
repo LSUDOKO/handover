@@ -5,6 +5,7 @@ import { checkedReport, shareable } from "../../engine/report";
 import { ownWords } from "../../engine/text";
 import type { Reading } from "../../engine/types";
 import { parse, SourceError, scan } from "../../sources";
+import { npm } from "../../sources/npm";
 import type { Backend } from "./contract";
 
 async function answer(response: Response): Promise<unknown> {
@@ -47,19 +48,26 @@ export function withoutNames(reading: Reading) {
   }));
 }
 
+/** Keeps messages written for the reader and explains the rest as a failed connection. */
+async function readable<T>(work: Promise<T>): Promise<T> {
+  try {
+    return await work;
+  } catch (error) {
+    if (error instanceof SourceError || (error as Error)?.name === "AbortError") throw error;
+    throw new SourceError("The connection failed. Please check it and try again.");
+  }
+}
+
 export const backend: Backend = {
-  async scan(source, options) {
-    try {
-      return await scan(source, {
+  scan: (source, options) =>
+    readable(
+      scan(source, {
         ...options,
         archive: (url, signal) =>
           fetch(`/api/archive?url=${encodeURIComponent(url)}`, { signal: signal ?? null }),
-      });
-    } catch (error) {
-      if (error instanceof SourceError || (error as Error)?.name === "AbortError") throw error;
-      throw new SourceError("The connection failed. Please check it and try again.");
-    }
-  },
+      }),
+    ),
+  keys: (name, signal) => readable(npm(name, signal)),
   parse: (text, options) => parse(text, options?.keepers),
   read: (conversation) => read(conversation, model),
   async help(reading) {
@@ -78,11 +86,12 @@ export const backend: Backend = {
     }
   },
   async share(reading) {
-    return ((await answer(await post("/api/reports", shareable(reading)))) as { id: string }).id;
+    const stored = await readable(post("/api/reports", shareable(reading)).then(answer));
+    return (stored as { id: string }).id;
   },
   async open(id) {
     if (!/^[0-9a-f]{32}$/.test(id)) throw new SourceError("This is not the address of a report.");
-    const report = checkedReport(await answer(await fetch(`/api/reports/${id}`)));
+    const report = checkedReport(await readable(fetch(`/api/reports/${id}`).then(answer)));
     if (!report) throw new SourceError("This report could not be read.");
     return report;
   },
