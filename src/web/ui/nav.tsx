@@ -1,0 +1,52 @@
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "wouter";
+import { Logo } from "./logo";
+import "./nav.css";
+
+const LINKS = [
+  ["/replay", "The XZ story"],
+  ["/plan", "Handover plan"],
+  ["/proof", "How we measured"],
+] as const;
+
+export function Nav() {
+  const [path] = useLocation();
+  const [open, setOpen] = useState(false);
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a new page closes the menu.
+  useEffect(() => setOpen(false), [path]);
+
+  return (
+    <header
+      className="nav"
+      onKeyDown={(event) => {
+        if (event.key === "Escape") setOpen(false);
+      }}
+    >
+      <Link href="/" className="nav-home" aria-label="Handover, home">
+        <Logo />
+      </Link>
+      <nav aria-label="Main" className={open ? "nav-links open" : "nav-links"} id="menu">
+        {LINKS.map(([href, name]) => (
+          <Link key={href} href={href} aria-current={path === href ? "page" : undefined}>
+            {name}
+          </Link>
+        ))}
+      </nav>
+      <div className="nav-end">
+        <button
+          type="button"
+          className="nav-toggle"
+          aria-expanded={open}
+          aria-controls="menu"
+          onClick={() => setOpen(!open)}
+        >
+          {open ? "Close" : "Menu"}
+        </button>
+        <Link href="/check" className="button nav-check">
+          Check a project
+        </Link>
+      </div>
+    </header>
+  );
+}

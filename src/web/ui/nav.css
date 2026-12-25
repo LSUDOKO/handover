@@ -1,0 +1,112 @@
+.nav {
+  position: fixed;
+  inset: 0.875rem var(--edge) auto;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.nav > * {
+  pointer-events: auto;
+}
+
+.nav-home,
+.nav-links a,
+.nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 1.15rem;
+  border: 0;
+  border-radius: 99rem;
+  background: var(--white);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav-home {
+  padding-inline: 1.1rem;
+}
+
+.logo {
+  width: 8.6rem;
+  height: auto;
+  overflow: visible;
+}
+
+.logo-letters {
+  font: 900 40px / 1 var(--display);
+  font-stretch: 78%;
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.nav-links a:hover,
+.nav-toggle:hover {
+  background: var(--sky);
+}
+
+.nav-links a[aria-current] {
+  background: var(--black);
+  color: var(--white);
+}
+
+.nav-end {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.nav-check {
+  font-size: 0.9375rem;
+}
+
+.nav-toggle {
+  display: none;
+}
+
+@media (max-width: 60rem) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .nav-links {
+    position: absolute;
+    inset: 3.5rem 0 auto;
+    display: none;
+    flex-direction: column;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links a {
+    min-height: 3.5rem;
+    border-radius: 1.25rem;
+    font-size: 1.125rem;
+    box-shadow: 0 0 0 2px var(--black);
+  }
+}
+
+@media (max-width: 30rem) {
+  .nav-home {
+    padding-inline: 0.85rem;
+  }
+
+  .logo {
+    width: 6.6rem;
+  }
+
+  .nav-check,
+  .nav-toggle {
+    padding-inline: 0.95rem;
+    font-size: 0.875rem;
+  }
+}

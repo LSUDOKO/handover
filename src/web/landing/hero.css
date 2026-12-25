@@ -1,0 +1,150 @@
+.hero {
+  --tall: clamp(12rem, 39svh, 28rem);
+  position: relative;
+  display: grid;
+  grid-template: auto auto 1fr / minmax(0, 1fr);
+  justify-items: center;
+  min-height: 100svh;
+  padding: calc(var(--nav) + 0.75rem) var(--edge) 0;
+  overflow-x: clip;
+  background: var(--sky);
+}
+
+.hero-title {
+  width: fit-content;
+  color: var(--cobalt);
+  font-size: min(10.55vw, 18svh);
+  line-height: 0.86;
+  text-align: right;
+  letter-spacing: 0.004em;
+  white-space: nowrap;
+}
+
+.hero-title > span {
+  display: block;
+}
+
+.hero-wide {
+  --w: 132%;
+  font-stretch: var(--w);
+}
+
+.hero-tight {
+  --w: 50%;
+  font-stretch: var(--w);
+}
+
+.hero-head {
+  position: relative;
+}
+
+.hero-tags .tag {
+  position: absolute;
+}
+
+.hero-tags .tag:nth-child(1) {
+  top: 33%;
+  left: 4%;
+  transform: rotate(-7deg);
+}
+
+.hero-tags .tag:nth-child(2) {
+  top: 1%;
+  right: 3%;
+  transform: rotate(5deg);
+}
+
+.hero-tags .tag:nth-child(3) {
+  bottom: -5%;
+  left: 47%;
+  transform: rotate(-4deg);
+}
+
+.hero-ask {
+  display: grid;
+  gap: 0.5rem;
+  width: min(100%, 34rem);
+  margin-top: 1.75rem;
+}
+
+.hero-ask p {
+  text-align: center;
+}
+
+.hero-ask p a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--black);
+  font-weight: 600;
+}
+
+.parade {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  align-self: end;
+}
+
+.walker {
+  position: relative;
+  flex: none;
+}
+
+.walker img {
+  width: auto;
+  max-width: none;
+  height: var(--tall);
+}
+
+.pusher {
+  margin-right: calc(var(--tall) * -0.34);
+}
+
+.tortoise img {
+  height: calc(var(--tall) * 0.5);
+}
+
+.tortoise {
+  z-index: 1;
+  margin-inline: calc(var(--tall) * 0.14) calc(var(--tall) * -0.06);
+}
+
+/* The second frame of the walk was drawn a little smaller; this lines up the key in her arms. */
+.walker .step {
+  position: absolute;
+  bottom: 0;
+  left: 5.7%;
+  height: calc(var(--tall) * 1.05);
+  visibility: hidden;
+}
+
+.stepping:not(.maintainer) img {
+  transform: translateY(-1.6%) rotate(-1.4deg);
+}
+
+.maintainer.stepping img:first-child {
+  visibility: hidden;
+}
+
+.maintainer.stepping .step {
+  visibility: visible;
+}
+
+@media (max-width: 48rem) {
+  .hero {
+    --tall: clamp(10rem, 27svh, 16rem);
+  }
+
+  .hero-title {
+    font-size: min(19.4vw, 13svh);
+  }
+
+  .hero-wide {
+    --w: 64%;
+  }
+
+  .hero-tight > span {
+    display: block;
+  }
+}

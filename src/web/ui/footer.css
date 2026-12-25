@@ -1,0 +1,65 @@
+.footer {
+  overflow-x: clip;
+  background: var(--sky);
+}
+
+.footer-top {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 1rem;
+  padding-top: clamp(3rem, 7vw, 6rem);
+}
+
+.footer-line {
+  --w: 132%;
+  padding-bottom: clamp(2rem, 6vw, 5rem);
+  font-size: clamp(1.75rem, 4.5vw, 5rem);
+}
+
+.footer-line span {
+  display: block;
+}
+
+.footer-art {
+  width: clamp(7rem, 22vw, 20rem);
+  margin-bottom: -2px;
+}
+
+.footer-bar {
+  background: var(--black);
+  color: var(--white);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.5rem 4rem;
+  padding-block: 1.75rem 2.5rem;
+}
+
+.footer-links nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--white);
+}
+
+.footer-links p {
+  max-width: 44ch;
+  color: var(--sky);
+  font-size: 0.9375rem;
+}
+
+.footer-bar :focus-visible {
+  outline-color: var(--white);
+  box-shadow: 0 0 0 3px var(--black);
+}

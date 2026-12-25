@@ -1,0 +1,125 @@
+.line {
+  padding-block: var(--gap-section);
+  overflow-x: clip;
+}
+
+.line-map {
+  position: relative;
+}
+
+.line-map svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.line-map path {
+  fill: none;
+  stroke-width: 18;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.line-ghost {
+  stroke: var(--sky);
+}
+
+.line-ink {
+  stroke: var(--cobalt);
+}
+
+.line-head {
+  fill: var(--black);
+  visibility: hidden;
+}
+
+.line-map ol {
+  position: relative;
+  display: grid;
+  aspect-ratio: 1344 / 1500;
+  grid-template-rows: repeat(4, 1fr);
+}
+
+.line-step {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  width: fit-content;
+  max-width: 38rem;
+}
+
+.line-step:nth-child(1) {
+  margin-left: 10%;
+}
+
+.line-step:nth-child(2) {
+  margin-left: 46%;
+}
+
+.line-step:nth-child(3) {
+  margin-left: 9%;
+}
+
+.line-step:nth-child(4) {
+  margin-left: 40%;
+}
+
+.line-step img {
+  width: auto;
+  height: clamp(6rem, 11vw, 10rem);
+}
+
+.line-step div {
+  padding: 1.1rem 1.6rem 1.35rem;
+  border-radius: 1.75rem;
+  background: var(--white);
+}
+
+.line-step:nth-child(odd) div {
+  transform: rotate(-2deg);
+}
+
+.line-step:nth-child(even) div {
+  transform: rotate(1.6deg);
+}
+
+.line-step h3 {
+  margin-bottom: 0.5rem;
+  color: var(--cobalt);
+  font-size: clamp(2rem, 4.2vw, 3.9rem);
+}
+
+.line-step:nth-child(4) h3 {
+  --w: 128%;
+}
+
+@media (max-width: 48rem) {
+  .line-map {
+    margin-top: 2rem;
+  }
+
+  .line-map ol {
+    aspect-ratio: auto;
+    gap: 3.5rem;
+    grid-template-rows: none;
+  }
+
+  .line-map path {
+    stroke-width: 10;
+  }
+
+  .line-step:nth-child(n) {
+    gap: 0.75rem;
+    margin-left: 0;
+  }
+
+  .line-step:nth-child(even) {
+    flex-direction: row-reverse;
+  }
+
+  .line-step img {
+    height: 5rem;
+  }
+}

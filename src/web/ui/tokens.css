@@ -1,0 +1,21 @@
+:root {
+  --cobalt: #2340ff;
+  --sky: #cfdcff;
+  --ground: #f4f7ff;
+  --white: #fff;
+  --black: #000;
+  /* Control of the project. Only the key, and things that are the key. */
+  --key: #ffc61a;
+  --soft: #33384d;
+  --line: #a9bcf5;
+
+  --display: "Anybody Variable", "Arial Narrow", sans-serif;
+  --text: "Instrument Sans Variable", system-ui, sans-serif;
+
+  --edge: clamp(1rem, 3.4vw, 3rem);
+  --card: clamp(1.25rem, 2.2vw, 2rem);
+  --gap-section: clamp(5.5rem, 12vw, 11rem);
+  --nav: 5.25rem;
+
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+}

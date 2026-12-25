@@ -1,0 +1,18 @@
+.ribbon {
+  --w: 74%;
+  width: 100%;
+  margin-top: -1px;
+  background: linear-gradient(var(--sky) 42%, var(--ground) 42%);
+}
+
+.ribbon text {
+  fill: var(--white);
+  font-size: 68px;
+}
+
+@media (max-width: 48rem) {
+  .ribbon {
+    width: 230%;
+    margin-left: -50%;
+  }
+}

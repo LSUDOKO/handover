@@ -1,0 +1,43 @@
+.numbers {
+  padding-block: var(--gap-section);
+}
+
+.numbers dl {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  margin-block: clamp(2rem, 5vw, 4rem) 2rem;
+}
+
+.numbers dl > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 3px solid var(--black);
+}
+
+.numbers dt {
+  max-width: 26ch;
+  font-size: 1.1875rem;
+  line-height: 1.35;
+}
+
+.numbers dd {
+  --w: 116%;
+  display: flex;
+  align-items: center;
+  min-height: 0.9em;
+  color: var(--cobalt);
+  font-size: clamp(4rem, 9vw, 8.5rem);
+}
+
+@media (min-width: 60rem) {
+  .numbers dl {
+    grid-template-columns: 1.7fr 1fr 1fr;
+  }
+
+  .numbers-lead dt {
+    font-size: 1.5rem;
+  }
+}

@@ -1,0 +1,39 @@
+.missing {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+  min-height: 100svh;
+}
+
+.missing .title {
+  max-width: 9ch;
+}
+
+.missing .lead {
+  margin-block: 1.5rem 2rem;
+}
+
+.missing-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.missing-links .button {
+  color: var(--white);
+}
+
+.missing-links .plain {
+  color: var(--black);
+}
+
+.missing-key {
+  width: min(100%, 38rem);
+  transform: rotate(-24deg);
+}
+
+@media (min-width: 60rem) {
+  .missing {
+    grid-template-columns: 1.1fr 1fr;
+  }
+}
