@@ -1,7 +1,7 @@
 /** The O is the bow of a key; its shaft runs under the letters that follow. */
 export function Logo() {
   return (
-    <svg className="logo" viewBox="0 0 236 46" role="img" aria-label="Handover">
+    <svg className="logo" viewBox="0 0 236 46" aria-hidden="true">
       <g className="logo-letters">
         <text x="0" y="31" textLength="108" lengthAdjust="spacingAndGlyphs">
           HAND

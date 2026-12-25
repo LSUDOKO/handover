@@ -28,8 +28,9 @@ export function Nav() {
 
   return (
     <header className="nav">
-      <Link href="/" className="nav-home" aria-label="Handover, home">
+      <Link href="/" className="nav-home">
         <Logo />
+        <span className="sr-only">Handover, home</span>
       </Link>
       <nav aria-label="Main" className={open ? "nav-links open" : "nav-links"} id="menu">
         {LINKS.map(([href, name]) => (
