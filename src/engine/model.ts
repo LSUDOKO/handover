@@ -1,5 +1,5 @@
-import type { Classifier } from "./classify";
-import { keywords } from "./keywords";
+import { type Classifier, classifier } from "./classify";
+import weights from "./model.json";
 
-/** The classifier every part of the product uses. The trained weights replace this one. */
-export const model: Classifier = keywords;
+/** The trained classifier. model/train.ts writes its weights. */
+export const model: Classifier = classifier(weights);

@@ -21,7 +21,6 @@
     "jazzband/pip-tools",
     "jqlang/jq",
     "junegunn/fzf",
-    "libarchive/libarchive",
     "libexpat/libexpat",
     "mawww/kakoune",
     "sirupsen/logrus",
@@ -29,5 +28,8 @@
     "tmux/tmux",
     "tornadoweb/tornado",
     "universal-ctags/ctags"
-  ]
+  ],
+  "leftOut": {
+    "libarchive/libarchive": "The account at the centre of the XZ case also opened a pull request there."
+  }
 }

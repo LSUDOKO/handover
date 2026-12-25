@@ -1,0 +1,27 @@
+{
+  "set": "xz",
+  "model": [
+    {
+      "project": "xz-devel",
+      "messages": 711,
+      "months": 190.5,
+      "from": "2011-01-27",
+      "to": "2026-12-13",
+      "pressing": 14,
+      "watch": ["2022-06-21"],
+      "slow": []
+    }
+  ],
+  "keywords": [
+    {
+      "project": "xz-devel",
+      "messages": 711,
+      "months": 190.5,
+      "from": "2011-01-27",
+      "to": "2026-12-13",
+      "pressing": 35,
+      "watch": ["2022-06-07"],
+      "slow": ["2022-06-21"]
+    }
+  ]
+}
