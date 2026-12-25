@@ -1,3 +1,4 @@
+import type { KeyHistory } from "../../engine/keys";
 import type { Conversation, Reading } from "../../engine/types";
 
 /** What the pages may call. The pages never fetch anything by themselves. */
@@ -41,4 +42,6 @@ export interface Backend {
   /** Stores a report and returns its id. Reports expire after 30 days. */
   share(reading: Reading): Promise<string>;
   open(id: string): Promise<Reading>;
+  /** Who has published an npm package over the years. Accepts a name or an npmjs.com address. */
+  keys(name: string, signal?: AbortSignal): Promise<KeyHistory>;
 }
