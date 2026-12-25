@@ -4,6 +4,8 @@ import { SourceError, type SourceOptions } from "./types";
 const KEEPER = new Set(["OWNER", "MEMBER", "COLLABORATOR"]);
 /** GitHub allows 60 requests an hour without a token and 5,000 with one. */
 const PAGES = { open: 8, token: 30 };
+/** How long one request may take, in milliseconds. */
+const PATIENCE = 20_000;
 
 interface Item {
   id: number;
@@ -36,10 +38,23 @@ export async function github(
   const get = async <T>(path: string): Promise<T> => {
     const headers: Record<string, string> = { accept: "application/vnd.github+json" };
     if (token) headers.authorization = `Bearer ${token}`;
-    const response = await fetch(`https://api.github.com/repos/${repo}${path}`, {
-      headers,
-      signal: signal ?? null,
-    });
+    const ask = () => {
+      const patience = AbortSignal.timeout(PATIENCE);
+      return fetch(`https://api.github.com/repos/${repo}${path}`, {
+        headers,
+        signal: signal ? AbortSignal.any([signal, patience]) : patience,
+      });
+    };
+    // One more try when the connection stalls or drops, but not when the reader pressed stop.
+    const response = await ask()
+      .catch((error) => {
+        if (signal?.aborted) throw error;
+        return ask();
+      })
+      .catch((error) => {
+        if (signal?.aborted) throw error;
+        throw new SourceError("GitHub did not answer in time. Please try again.");
+      });
     if (!response.ok) throw new SourceError(explain(response.status, response.headers, repo));
     return response.json() as Promise<T>;
   };

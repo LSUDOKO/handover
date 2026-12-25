@@ -1,6 +1,7 @@
-import { expect, test } from "bun:test";
+import { afterEach, expect, spyOn, test } from "bun:test";
 import { allowedArchive, source } from "../src/sources/address";
 import { mailArchivePage } from "../src/sources/archive";
+import { github } from "../src/sources/github";
 import { parseMbox, sender, subject } from "../src/sources/mbox";
 import { parse } from "../src/sources/paste";
 
@@ -170,4 +171,55 @@ test("reads a message page of mail-archive.com without quotes or addresses", () 
     title: "A patch",
     body: "New <b> from [address]",
   });
+});
+
+const realFetch = globalThis.fetch;
+afterEach(() => {
+  globalThis.fetch = realFetch;
+});
+
+/** Answers each call with the next step: a list, or a failure of the connection. */
+function answers(...steps: (unknown[] | "drop")[]) {
+  let calls = 0;
+  globalThis.fetch = (async () => {
+    const step = steps[calls++];
+    if (step === "drop") throw new TypeError("network");
+    return Response.json(step ?? []);
+  }) as unknown as typeof fetch;
+  return () => calls;
+}
+
+const ISSUE = {
+  id: 1,
+  number: 1,
+  html_url: "https://github.com/a/b/issues/1",
+  title: "Hello",
+  body: "A question.",
+  created_at: "2024-01-01T00:00:00Z",
+  user: { login: "ann", type: "User" },
+  author_association: "NONE",
+};
+
+test("a dropped connection to GitHub is tried once more", async () => {
+  answers("drop", [], [ISSUE]);
+  expect((await github("a/b", undefined, {})).messages).toHaveLength(1);
+});
+
+test("GitHub that stays away is explained, and stopping is not a failure", async () => {
+  const calls = answers("drop", "drop", []);
+  expect(github("a/b", undefined, {})).rejects.toThrow("GitHub did not answer in time");
+  await Bun.sleep(5);
+  expect(calls()).toBe(2);
+  const again = answers("drop", []);
+  expect(github("a/b", undefined, { signal: AbortSignal.abort() })).rejects.toThrow("network");
+  await Bun.sleep(5);
+  expect(again()).toBe(1);
+});
+
+test("every request to GitHub has a time limit", async () => {
+  const limit = spyOn(AbortSignal, "timeout");
+  answers([], [ISSUE]);
+  await github("a/b", undefined, {});
+  expect(limit).toHaveBeenCalledTimes(2);
+  limit.mockRestore();
 });
