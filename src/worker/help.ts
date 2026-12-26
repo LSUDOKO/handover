@@ -98,7 +98,11 @@ export async function askModel(request: HelpRequest, key: string): Promise<Help 
     signal: AbortSignal.timeout(40_000),
   });
   if (!response.ok) {
-    console.error("The model host answered", response.status);
+    console.error(
+      "The model host answered",
+      response.status,
+      (await response.text()).slice(0, 300),
+    );
     return undefined;
   }
   return checkedHelp(outputText(await response.json()), request);
