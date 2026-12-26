@@ -74,7 +74,7 @@ bun run e2e                        # browser tests
 
 Set `GITHUB_TOKEN` to read more of a project. The terminal command ends with code 0 for quiet, 10 for watch and 11 for slow down, and [`action.yml`](action.yml) runs it as a GitHub Action. Run it in a private repository: a public alert would put pressure on people who may have done nothing wrong.
 
-The reply drafts can use a language model from Adaption. Without a key, Handover uses its own templates and everything else works the same. To turn it on: `wrangler secret put ADAPTION_API_KEY`.
+The reply drafts can use a language model from Adaption. Without a key, Handover uses its own templates and everything else works the same. To turn it on: `wrangler secret put ADAPTION_API_KEY`. On the live site the drafts do not arrive at the moment: Adaption answers 403 to requests from Cloudflare Workers, so visitors see the templates. The same request works from an ordinary computer.
 
 ## Privacy
 
