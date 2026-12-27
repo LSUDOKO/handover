@@ -117,17 +117,7 @@ To score the projects again: save each one with `model/fetch.py`, then run `bun 
 
 ![How Handover works: messages are read in the browser, scored by a small trained model and turned into a level by plain rules](docs/architecture.svg)
 
-```mermaid
-flowchart LR
-  A[GitHub, mailing list or mailbox] --> B[Own words only]
-  B --> C[Trained classifier]
-  C --> D[Plain rules over 90 days]
-  D --> E[Quiet, watch or slow down]
-  E --> F[Messages and reasons]
-  F --> G[Calm replies]
-  F -. on request .-> H[Language model draft, checked]
-  H -.-> G
-```
+The path in words: **messages, own words, our classifier, rules over 90 days, a level with its messages, calm replies.** The language model only drafts replies, and only when the reader asks.
 
 1. **Read.** Give it a GitHub repository, a public mailing-list archive or a saved mailbox. Quoted text, code and signatures are taken out, so that people are judged only on their own words. [`src/sources`](src/sources), [`src/engine/text.ts`](src/engine/text.ts)
 2. **Mark.** Our classifier, a logistic regression over runs of one to three words, marks four things in each message: **hurry**, **blame**, a request for **control**, and **vouching** for somebody. It can say which words decided. [`src/engine/classify.ts`](src/engine/classify.ts)
