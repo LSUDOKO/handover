@@ -53,7 +53,7 @@ Measured on 2,210 public messages from 1,368 repositories, with five-fold cross-
 
 ## Limits
 
-- **One real case.** XZ is the only public campaign of this kind we found. One case cannot show how many others it would catch.
+- **One real case.** XZ is the only campaign of this kind we found whose messages are public. One case cannot show how many others it would catch.
 - **The rules were written by people who knew the XZ story.**
 - **The labels were made by AI.** Codex and Claude labelled every message separately with a [written rubric](model/RUBRIC.md), and Claude settled the disagreements. Their agreement (Cohen's kappa) was 0.95 for control, 0.91 for hurry, 0.83 for vouch and 0.69 for blame. No person checked the labels.
 - **English only.** Messages it cannot read are counted and reported.
