@@ -2,6 +2,9 @@ import { useEffect } from "react";
 import { ScrollTrigger, toTop } from "./motion";
 
 let first = true;
+/** The address the browser itself loaded. A reader can leave it before its page has appeared. */
+const opened = new URL(performance.getEntriesByType("navigation")[0]?.name ?? location.href)
+  .pathname;
 let wentBack = false;
 window.addEventListener("popstate", () => {
   wentBack = true;
@@ -14,7 +17,7 @@ export function usePage(title: string) {
   }, [title]);
 
   useEffect(() => {
-    if (!first) {
+    if (!first || location.pathname !== opened) {
       if (!wentBack) toTop();
       document.querySelector<HTMLElement>("main h1")?.focus({ preventScroll: true });
     }
